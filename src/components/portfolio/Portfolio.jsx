@@ -123,7 +123,9 @@ const stack = [
 ];
 
 const Portfolio = () => {
-  const [view, setView] = React.useState("grid");
+  const [view, setView] = React.useState(
+  window.innerWidth <= 767 ? "list" : "grid"
+);
 
   const {
     viewportRef,

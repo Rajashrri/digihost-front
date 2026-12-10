@@ -6190,7 +6190,18 @@ letter-spacing: -0.4px;
     left: 12px;
     right: 12px;
   }
+  .card-1,
+  .card-2,
+  .card-3,
+  .card-4,
+  .card-5,
+  .card-6,
+  .card-7,
+  .card-8,
+  .card-9,
+  .card-10 {
 
+  }
   .portfolio-header h1 {
     font-size: 17px;
   }
@@ -6227,5 +6238,40 @@ letter-spacing: -0.4px;
   .portfolio-card .read-more-btn {
     padding: 8px 10px;
     font-size: 11px;
+  }
+}
+@media (max-width: 767px) {
+  .btncontainer1 {
+    display: none;
+  }
+
+  .portfolio-viewport {
+    display: none !important;
+  }
+
+  .portfolio-list {
+    /* display: flex; */
+  }
+  .portitem figure{
+    height: 390px;
+  }
+  .portitem{
+    flex-direction: column;
+    align-items: flex-start;
+    /* gap: 0px; */
+    border: none;
+  }
+  .portconten .tags span{
+    background: #B1EBE040;
+  }
+  .portitem .portconten p{
+   color: #FFFFFFB2
+  }
+  .portitem .portconten{
+    padding: 17px 0;
+    position: relative;
+  }
+  .portitem::after{
+    background-color: transparent;
   }
 }
