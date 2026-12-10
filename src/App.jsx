@@ -20,7 +20,6 @@ import Akirhs from './pages/Akirhs'
 import CaNair from './pages/CaNair'
 import WorldFlair from './pages/WorldFlair'
 import VerteacalBlendz from './pages/VerteacalBlendz'
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Error from './pages/Error'
 import Thankyou from './pages/Thankyou'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -97,13 +96,9 @@ function ScrollToTop() {
   const location = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-
-    const refreshTimer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 150);
-
-    return () => window.clearTimeout(refreshTimer);
+    // Start each route at the top. The route animation hook refreshes layout
+    // after fonts/images are ready, so no manual browser refresh is needed.
+    window.scrollTo(0, 0);
   }, [location.pathname]);
 
   return null;

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react"
+import usePortfolioGsapAos from "../hooks/usePortfolioGsapAos";
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -108,6 +109,8 @@ const Details = () => {
   }, [])
 
 
+
+  usePortfolioGsapAos(rootRef);
 
   return (
     <div className="detailsbody" ref={rootRef}>
