@@ -17,7 +17,6 @@ import loma10 from "../../assets/soup/loma10.webp"
 import loma11 from "../../assets/soup/loma11.webp"
 import loma12 from "../../assets/soup/loma12.webp"
 import FashionSlider from "../soupherb/Slider"
-// import FashionSlider from "./Slider"
 
 import soupherb from "../../assets/portfolio/soupherb.webp";
 import lanova from "../../assets/portfolio/lanova.webp";
@@ -31,7 +30,6 @@ import worldflair from "../../assets/portfolio/worldflair.webp";
 import verteacalblendz from "../../assets/portfolio/verteacal-blendz.webp";
 
     const slides = [
-      // { img: lomadental, name: "LOMA Dental", link:"/loma-dental" },
       { img: wefanss, name: "WE FANSS" , link:"/wefanss"},
       { img: rekhabrightstill, name: "RBS ",link:"/rekha-bright-still" },
       { img: drgaikwad, name: "Dr Gaikwad" , link:"/dr-gaikwad"},
@@ -47,6 +45,7 @@ import verteacalblendz from "../../assets/portfolio/verteacal-blendz.webp";
 gsap.registerPlugin(ScrollTrigger)
 
 const LomaDetails = () => {
+  const rootRef = useRef(null)
   const sectionRef = useRef(null)
   const textRef = useRef(null)
   const videoScaleRef = useRef(null)
@@ -73,7 +72,6 @@ const LomaDetails = () => {
       start: "top 80%",
       end: "10% 40%",
       scrub: 1,
-      // markers:true
     },
   }
 );
@@ -89,7 +87,7 @@ const LomaDetails = () => {
           borderRadius: "0px",
           ease: "none",
           scrollTrigger: {
-            trigger: ".scrilvideo",
+            trigger: videoScaleRef.current?.closest(".scrilvideo"),
             start: "top top",
             end: "+=1800",
             scrub: 1,
@@ -100,13 +98,13 @@ const LomaDetails = () => {
           },
         }
       )
-    })
+    }, rootRef)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <div className="detailsbody">
+    <div className="detailsbody" ref={rootRef}>
       <div className="container">
         <figure data-gsap className="mainimg">
           <img src={loma} alt="" />
@@ -156,21 +154,7 @@ const LomaDetails = () => {
                 </figure>
               </div>
 
-              {/* <div className="col-lg-4">
-                <div className="maultiimg">
-                  <figure data-gsap>
-                    <img src={s3} alt="" />
-                  </figure>
-
-                  <figure data-gsap>
-                    <img src={s4} alt="" />
-                  </figure>
-
-                  <figure data-gsap>
-                    <img src={s5} alt="" />
-                  </figure>
-                </div>
-              </div> */}
+             
 
               <div className="col-lg-6">
                 <figure data-gsap>
@@ -291,35 +275,13 @@ const LomaDetails = () => {
 
           </div>
 
-          {/* <div className="soupimgsgal">
-            <div className="row">
-              <div className="col-lg-12">
-                <figure data-gsap>
-                  <img src={s9} alt="" />
-                </figure>
-              </div>
-
-              <div className="col-lg-4">
-                <figure data-gsap>
-                  <img src={s10} alt="" />
-                </figure>
-              </div>
-              <div className="col-lg-8">
-                <figure data-gsap>
-                  <img src={s11} alt="" />
-                </figure>
-              </div>
-
-
-            </div>
-          </div> */}
+        
 
 
         </div>
 
         <div className="scrilvideo">
           <div className="videocontainer" ref={videoScaleRef}>
-            {/* <img src={img2} alt="" /> */}
                  <video
                         src={loma9}
                         autoPlay
@@ -327,12 +289,7 @@ const LomaDetails = () => {
                         loop
                         playsInline
                       />
-            {/* <div className="play">
-              <a href="#!"> <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
-                <path d="M20 20.0004C19.9996 18.5928 20.3706 17.21 21.0755 15.10246C21.7805 14.7732 22.7944 13.7624 24.015 13.0612C25.2356 12.36 26.6195 11.9933 28.0272 11.9981C29.4348 12.0029 30.8162 12.379 32.032 13.0884L80.02 41.0804C81.2311 41.7831 82.2365 42.7914 82.9358 44.0044C83.6351 45.2175 84.0037 46.5928 84.0049 47.993C84.0062 49.3931 83.6399 50.7691 82.9427 51.9833C82.2455 53.1976 81.2418 54.2076 80.032 54.9124L32.032 82.9124C30.8162 83.6219 29.4348 83.998 28.0272 84.0027C26.6195 84.0075 25.2356 83.6408 24.015 82.9396C22.7944 82.2385 21.7805 81.2276 21.0755 80.0093C20.3706 78.7909 19.9996 77.4081 20 76.0004V20.0004Z" fill="#B1EBE0" stroke="#B1EBE0" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              </a>
-            </div> */}
+           
           </div>
         </div>
 
@@ -379,22 +336,11 @@ const LomaDetails = () => {
 
           </div>
 
-            {/* <div className="soupimgsgal">
-              <div className="row">
-                <div className="col-lg-12">
-                  <figure data-gsap>
-                    <img src={s12} alt="" />
-                  </figure>
-                </div>
-
-
-              </div>
-            </div> */}
+          
 
 
         </div>
 
-        {/* <FashionSlider/> */}
         <FashionSlider slides={slides}/>
 
       </div>

@@ -49,6 +49,7 @@ import verteacalblendz from "../../assets/portfolio/verteacal-blendz.webp";
 gsap.registerPlugin(ScrollTrigger)
 
 const Details = () => {
+  const rootRef = useRef(null)
   const sectionRef = useRef(null)
   const textRef = useRef(null)
   const videoScaleRef = useRef(null)
@@ -90,7 +91,7 @@ const Details = () => {
           borderRadius: "0px",
           ease: "none",
           scrollTrigger: {
-            trigger: ".scrilvideo",
+            trigger: videoScaleRef.current?.closest(".scrilvideo"),
             start: "top top",
             end: "+=1800",
             scrub: 1,
@@ -101,7 +102,7 @@ const Details = () => {
           },
         }
       )
-    })
+    }, rootRef)
 
     return () => ctx.revert()
   }, [])
@@ -109,7 +110,7 @@ const Details = () => {
 
 
   return (
-    <div className="detailsbody">
+    <div className="detailsbody" ref={rootRef}>
       <div className="container">
         <figure className="mainimg" data-gsap>
           <img src={main} alt="" />

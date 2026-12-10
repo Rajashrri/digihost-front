@@ -1,8 +1,8 @@
-import { useState  } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import './assets/font/font.css'
 import HomePage from './pages/HomePage'
-import { BrowserRouter, Route, Routes  } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Layout from './Layout'
 import PortfolioPage from './pages/PortfolioPage'
 import SoupHerb from './pages/SoupHerb'
@@ -20,10 +20,7 @@ import Akirhs from './pages/Akirhs'
 import CaNair from './pages/CaNair'
 import WorldFlair from './pages/WorldFlair'
 import VerteacalBlendz from './pages/VerteacalBlendz'
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import useGsapAos from './components/hooks/useGsapAos'
 import Error from './pages/Error'
 import Thankyou from './pages/Thankyou'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -32,19 +29,12 @@ import loader from "./assets/loader.gif"
 import LogoPage from './pages/LogoPage'
 
 function App() {
-  const [count, setCount] = useState(0)
-    useGsapAos();
-
-
-     const [loading, setLoading] = useState(true)
-
-  useGsapAos()
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setTimeout(() => {
-      setLoading(false)
-    }, 2000)
-  }, [])
+    const loaderTimer = window.setTimeout(() => setLoading(false), 2000);
+    return () => window.clearTimeout(loaderTimer);
+  }, []);
 
   if (loading) {
     return (
@@ -107,14 +97,13 @@ function ScrollToTop() {
   const location = useLocation();
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
-    setTimeout(() => {
+    const refreshTimer = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 100);
+    }, 150);
+
+    return () => window.clearTimeout(refreshTimer);
   }, [location.pathname]);
 
   return null;

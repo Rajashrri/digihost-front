@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 
@@ -33,7 +34,6 @@ const FashionSlider = ({slides}) => {
             centeredSlides={true}
             slidesPerView={1.6}
             spaceBetween={30}
-            navigation={true}
 
             slidesPerGroup={1}
             loopAdditionalSlides={3}
@@ -68,13 +68,13 @@ const FashionSlider = ({slides}) => {
   className="supslider"
 >
         {slides?.map((item, index) => (
-            <SwiperSlide key={index}>
-              <a href={item.link} className="fashion-card">
+            <SwiperSlide key={item.link || index}>
+              <Link to={item.link} className="fashion-card">
                 <div className="imgover">
                 <img src={item.img} alt="" />
                 </div>
                 <h4>{item.name}</h4>
-              </a>
+              </Link>
             </SwiperSlide>
           ))}
         </Swiper>
