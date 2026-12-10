@@ -2,6 +2,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useInfinitePortfolio } from "../hooks/useInfinitePortfolio";
+import { usePortfolioView } from "./PortfolioContext";
 
 import g1 from "../../assets/portfolio/1.webp";
 import g2 from "../../assets/portfolio/2.webp";
@@ -123,9 +124,7 @@ const stack = [
 ];
 
 const Portfolio = () => {
-  const [view, setView] = React.useState(
-  window.innerWidth <= 767 ? "list" : "grid"
-);
+ const { view, setView } = usePortfolioView();
 
   const {
     viewportRef,
