@@ -5904,3 +5904,328 @@ letter-spacing: -0.4px;
     height: 600px;
   }
   }
+
+  /* ******************************************************************************* */
+  
+
+
+.portfolio-section {
+  width: 100%;
+  min-height: 100vh;
+  background: #252525;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Header */
+
+.portfolio-header {
+  position: absolute;
+  z-index: 20;
+  top: 20px;
+  left: 25px;
+  right: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.portfolio-header h1 {
+  font-size: 22px;
+  font-weight: 500;
+  pointer-events: auto;
+}
+
+.portfolio-toggle {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.portfolio-toggle button {
+  border: 1px solid #777;
+  background: #333;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.portfolio-toggle button.active {
+  background: #b5eee1;
+  color: #222;
+}
+
+/* View buttons */
+/* 
+.btncontainer1 {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  z-index: 30;
+  display: flex;
+  gap: 10px;
+} */
+
+.btncontainer1 button {
+  cursor: pointer;
+}
+
+/* Viewport */
+
+.portfolio-viewport {
+  width: 100%;
+  height: 150vh;
+  min-height: 1000px;
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.portfolio-viewport:active {
+  cursor: grabbing;
+}
+
+/* Infinite world */
+
+.portfolio-world {
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  will-change: transform;
+}
+
+.portfolio-tile {
+  min-width: 0;
+  min-height: 0;
+  padding: 3px;
+}
+
+/* Collage grid */
+
+.portfolio-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(12, minmax(0, 1fr));
+}
+
+/* Cards */
+
+.portfolio-card {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #333;
+  min-width: 0;
+  min-height: 0;
+  text-decoration: none;
+  cursor: default;
+}
+
+.portfolio-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(.2, .7, .2, 1);
+}
+
+.portfolio-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Collage arrangement */
+
+.card-1 {
+  grid-column: 1 / 2;
+  grid-row: 1 / 4;
+}
+
+.card-2 {
+  grid-column: 2 / 4;
+  grid-row: 1 / 6;
+}
+
+.card-3 {
+  grid-column: 4 / 5;
+  grid-row: 1 / 6;
+}
+
+.card-4 {
+  grid-column: 1 / 2;
+  grid-row: 4 / 8;
+}
+
+.card-5 {
+  grid-column: 2 / 4;
+  grid-row: 6 / 10;
+}
+
+.card-6 {
+  grid-column: 4 / 5;
+  grid-row: 6 / 8;
+}
+
+.card-7 {
+  grid-column: 1 / 2;
+  grid-row: 8 / 13;
+}
+
+.card-8 {
+  grid-column: 4 / 5;
+  grid-row: 8 / 13;
+}
+
+.card-9 {
+  grid-column: 3 / 4;
+  grid-row: 10 / 13;
+}
+
+.card-10 {
+  grid-column: 2 / 3;
+  grid-row: 10 / 13;
+}
+
+/* Read More overlay */
+
+.portfolio-card .read {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease;
+  pointer-events: none;
+}
+
+.portfolio-card:hover .read {
+  opacity: 1;
+  visibility: visible;
+}
+
+.portfolio-card .read-more-btn {
+  display: inline-block;
+  position: relative;
+  z-index: 11;
+  color: var(--accent2, #B1EBE0);
+  font-family: var(--Altone);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  border-radius: 4px;
+  border: 1px solid #B1EBE0;
+  background: rgba(0, 0, 0, .6);
+  backdrop-filter: blur(5px);
+  padding: 16px 24px;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* List view */
+
+.portfolio-list {
+  padding: 100px 25px 40px;
+  display: grid;
+  gap: 20px;
+}
+
+.portitem {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid #555;
+  padding-bottom: 20px;
+}
+
+.portitem figure {
+  margin: 0;
+}
+
+.portitem img {
+  width: 180px;
+  height: 120px;
+  object-fit: cover;
+}
+
+.portitem h1 {
+  margin: 0 0 8px;
+}
+
+.portitem p {
+  color: #aaa;
+}
+
+.portconten {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .portfolio-header {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .portfolio-header h1 {
+    font-size: 17px;
+  }
+
+  .portfolio-viewport {
+    height: 100svh;
+    min-height: 500px;
+  }
+
+  .portfolio-grid {
+    gap: 3px;
+  }
+
+  .portfolio-list {
+    padding: 85px 12px 25px;
+  }
+
+  .portitem {
+    gap: 12px;
+  }
+
+  .portitem img {
+    width: 110px;
+    height: 90px;
+  }
+
+  /* Show Read More on mobile */
+
+  .portfolio-card .read {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .portfolio-card .read-more-btn {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
