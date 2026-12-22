@@ -1,4 +1,7 @@
 import React from 'react'
+import built1 from '../../assets/soulscience/built1.png'
+import built2 from '../../assets/soulscience/built2.png'
+import built3 from '../../assets/soulscience/built3.png'
 
 const SoWeBuilt = () => {
   return (
@@ -15,17 +18,17 @@ const SoWeBuilt = () => {
                 <div className="row">
                     <div className="col-lg-4 col-md-12 col-sm-12">
                         <figure>
-                            <img src="../../assets/soulscience/built1.png" alt="So We Built" />
+                            <img src={built1} alt="So We Built" />
                         </figure>
                     </div>
                     <div className="col-lg-4 col-md-12 col-sm-12">
                         <figure>
-                            <img src="../../assets/soulscience/built2.png" alt="So We Built" />
+                            <img src={built2} alt="So We Built" />
                         </figure>
                     </div>
                     <div className="col-lg-4 col-md-12 col-sm-12">
                         <figure>
-                            <img src="../../assets/soulscience/built3.png" alt="So We Built" />
+                            <img src={built3} alt="So We Built" />
                         </figure>
                     </div>
                 </div>

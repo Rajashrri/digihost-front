@@ -2,6 +2,9 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import a1 from '../../assets/soulscience/1.png';
+import a2 from '../../assets/soulscience/2.png';
+import a3 from '../../assets/soulscience/3.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -117,21 +120,21 @@ const Struggle = () => {
                     <div>
                         <h1>Their identity feels disconnected</h1>
                         <figure>
-                            <img src="../../assets/soulscience/1.png" alt="Struggle 1" />
+                            <img src={a1} alt="Struggle 1" />
                         </figure>
                     </div>
 
                     <div>
                         <h1>Their systems feel fragmented,</h1>
                         <figure>
-                            <img src="../../assets/soulscience/2.png" alt="Struggle 2" />
+                            <img src={a2} alt="Struggle 2" />
                         </figure>
                     </div>
 
                     <div>
                         <h1>And their communication keeps changing.</h1>
                         <figure>
-                            <img src="../../assets/soulscience/3.png" alt="Struggle 3" />
+                            <img src={a3} alt="Struggle 3" />
                         </figure>
                     </div>
 

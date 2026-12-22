@@ -2,6 +2,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import que from '../../assets/soulscience/que.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -86,13 +87,13 @@ const Important = () => {
 
                 <div className="important-que">
                     <div>
-                        <img src="../../assets/soulscience/que.png" alt="Question mark" />
+                        <img src={que} alt="Question mark" />
                     </div>
                     <div>
-                        <img src="../../assets/soulscience/que.png" alt="Question mark" />
+                        <img src={que} alt="Question mark" />
                     </div>
                     <div>
-                        <img src="../../assets/soulscience/que.png" alt="Question mark" />
+                        <img src={que} alt="Question mark" />
                     </div>
                 </div>
 

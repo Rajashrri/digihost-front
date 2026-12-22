@@ -8,6 +8,9 @@ import Struggle from '../components/soulscience/Struggle'
 import SoulClear from '../components/soulscience/SoulClear'
 import SoWeBuilt from '../components/soulscience/SoWeBuilt'
 import Soul from '../components/soulscience/Soul'
+import img1 from '../../assets/soulscience/soul.png'
+import img2 from '../../assets/soulscience/science.png'
+import img3 from '../../assets/soulscience/scale.png'
 
 const SoulScience = () => {
     const soulData = {
@@ -32,7 +35,7 @@ const SoulScience = () => {
         'AND WHETHER IT FELT TRUSTWORTHY ENOUGH TO RETURN TO.',
         'SOUL CREATES THAT EMOTIONAL RECOGNITION.'
     ],
-    img: "/src/assets/soulscience/soul.png"
+    img: img1
 
 };
 
@@ -70,7 +73,7 @@ const scienceData = {
 
     button: "View all Services",
 
-   img: "/src/assets/soulscience/science.png"
+   img: img2
 };
 
 const scaleData = {
@@ -107,7 +110,7 @@ const scaleData = {
 
     button: "View all Services",
 
-    img: "/src/assets/soulscience/scale.png"
+    img:img3
 };
 
   return (

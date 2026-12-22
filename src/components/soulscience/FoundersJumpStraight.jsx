@@ -2,6 +2,9 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import ads from "../../assets/soulscience/ads.jpg"
+import campaigns from "../../assets/soulscience/campaigns.jpg"
+import social from "../../assets/soulscience/social.jpg"
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -83,15 +86,15 @@ const FoundersJumpStraight = () => {
             <div className="imgcontainer">
 
                 <div className="imgcontainer-content">
-                    <img src="../../assets/soulscience/ads.jpg" alt="Ads" />
+                    <img src={ads} alt="Ads" />
                 </div>
 
                 <div className="imgcontainer-content">
-                    <img src="../../assets/soulscience/campaigns.jpg" alt="Campaigns" />
+                    <img src={campaigns} alt="Campaigns" />
                 </div>
 
                 <div className="imgcontainer-content">
-                    <img src="../../assets/soulscience/social.jpg" alt="Social Media" />
+                    <img src={social} alt="Social Media" />
                 </div>
 
             </div>
