@@ -6,6 +6,7 @@ import que from '../../assets/soulscience/que.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// /
 const Important = () => {
     const sectionRef = useRef(null);
 
