@@ -26,6 +26,8 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsConditions from './pages/TermsConditions'
 import loader from "./assets/loader.gif"
 import LogoPage from './pages/LogoPage'
+import SoulScience from './pages/SoulScience'
+
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -59,6 +61,7 @@ function App() {
             <Route path='/contact' element={<ContactPage />} />
             <Route path='/about' element={<AboutPage />} />
             <Route path='/career' element={<Career />} />
+            <Route path='/soul-science' element={<SoulScience />} />
 
 
             <Route path='/portfolio' element={<PortfolioPage />} />
