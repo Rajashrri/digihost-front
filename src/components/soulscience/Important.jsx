@@ -86,13 +86,13 @@ const Important = () => {
 
                 <div className="important-que">
                     <div>
-                        <img src="/src/assets/soulscience/que.png" alt="Question mark" />
+                        <img src="/assets/soulscience/que.png" alt="Question mark" />
                     </div>
                     <div>
-                        <img src="/src/assets/soulscience/que.png" alt="Question mark" />
+                        <img src="/assets/soulscience/que.png" alt="Question mark" />
                     </div>
                     <div>
-                        <img src="/src/assets/soulscience/que.png" alt="Question mark" />
+                        <img src="/assets/soulscience/que.png" alt="Question mark" />
                     </div>
                 </div>
 

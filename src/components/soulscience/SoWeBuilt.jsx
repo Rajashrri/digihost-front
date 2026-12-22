@@ -15,17 +15,17 @@ const SoWeBuilt = () => {
                 <div className="row">
                     <div className="col-lg-4 col-md-12 col-sm-12">
                         <figure>
-                            <img src="/src/assets/soulscience/built1.png" alt="So We Built" />
+                            <img src="/assets/soulscience/built1.png" alt="So We Built" />
                         </figure>
                     </div>
                     <div className="col-lg-4 col-md-12 col-sm-12">
                         <figure>
-                            <img src="/src/assets/soulscience/built2.png" alt="So We Built" />
+                            <img src="/assets/soulscience/built2.png" alt="So We Built" />
                         </figure>
                     </div>
                     <div className="col-lg-4 col-md-12 col-sm-12">
                         <figure>
-                            <img src="/src/assets/soulscience/built3.png" alt="So We Built" />
+                            <img src="/assets/soulscience/built3.png" alt="So We Built" />
                         </figure>
                     </div>
                 </div>

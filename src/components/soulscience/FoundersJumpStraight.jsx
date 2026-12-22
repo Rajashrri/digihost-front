@@ -83,15 +83,15 @@ const FoundersJumpStraight = () => {
             <div className="imgcontainer">
 
                 <div className="imgcontainer-content">
-                    <img src="/src/assets/soulscience/ads.jpg" alt="Ads" />
+                    <img src="/assets/soulscience/ads.jpg" alt="Ads" />
                 </div>
 
                 <div className="imgcontainer-content">
-                    <img src="/src/assets/soulscience/campaigns.jpg" alt="Campaigns" />
+                    <img src="/assets/soulscience/campaigns.jpg" alt="Campaigns" />
                 </div>
 
                 <div className="imgcontainer-content">
-                    <img src="/src/assets/soulscience/social.jpg" alt="Social Media" />
+                    <img src="/assets/soulscience/social.jpg" alt="Social Media" />
                 </div>
 
             </div>
