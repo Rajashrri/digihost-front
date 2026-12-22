@@ -70,9 +70,9 @@ const SoulClear = () => {
                 <h2>the science won’t work,</h2>
                 <h2>and the scale won’t last.</h2>
 
-                <img src="assets/soulscience/i1.png" alt="Soul Clear 1" className="img1" />
-                <img src="assets/soulscience/i2.png" alt="Soul Clear 2" className="img2" />
-                <img src="assets/soulscience/i3.png" alt="Soul Clear 3" className="img3" />
+                <img src="../../assets/soulscience/i1.png" alt="Soul Clear 1" className="img1" />
+                <img src="../../assets/soulscience/i2.png" alt="Soul Clear 2" className="img2" />
+                <img src="../../assets/soulscience/i3.png" alt="Soul Clear 3" className="img3" />
 
             </div>
         </div>
