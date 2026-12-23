@@ -10,56 +10,70 @@ import scale1 from './../../assets/soulscience/scale1.png';
 gsap.registerPlugin(ScrollTrigger);
 
 const TheFlow = () => {
-
     const sectionRef = useRef(null);
 
     useEffect(() => {
+        if (!sectionRef.current) return;
 
         const ctx = gsap.context(() => {
 
-            const cards = gsap.utils.toArray('.flowcard');
+            const cards = gsap.utils.toArray(
+                '.flowcard',
+                sectionRef.current
+            );
 
-            // Default size and stacking order
+            // Initial card settings
             gsap.set(cards, {
                 scale: 1,
-                transformOrigin: 'center top'
+                y: 0,
+                transformOrigin: 'center top',
+                willChange: 'transform'
             });
 
+            // Stacking order
             cards.forEach((card, index) => {
                 gsap.set(card, {
                     zIndex: index + 1
                 });
             });
 
-            // Previous card reduces when next card arrives
+            // Previous card animation
             cards.forEach((card, index) => {
 
-                if (index < cards.length - 1) {
+                if (index === cards.length - 1) return;
 
-                    gsap.to(card, {
-                        scale: 0.7,
-                        y: -30,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: cards[index + 1],
-                            start: 'top 70%',
-                            end: 'top 20%',
-                            scrub: 1
-                        }
-                    });
+                gsap.to(card, {
+                    scale: 0.7,
+                    y: -30,
+                    ease: 'none',
 
-                }
+                    scrollTrigger: {
+                        trigger: cards[index + 1],
+                        start: 'top 80%',
+                        end: 'top 25%',
+                        scrub: 1.5,
+                        invalidateOnRefresh: true,
+                    }
+                });
 
             });
 
         }, sectionRef);
 
-        return () => ctx.revert();
+        // Refresh after images and layout load
+        const refreshId = requestAnimationFrame(() => {
+            ScrollTrigger.refresh();
+        });
+
+        return () => {
+            cancelAnimationFrame(refreshId);
+            ctx.revert();
+        };
 
     }, []);
 
     return (
-        <div className='theflow' ref={sectionRef}>
+        <section className="theflow" ref={sectionRef}>
 
             <div className="container">
 
@@ -68,6 +82,7 @@ const TheFlow = () => {
                 <div className="flowcard">
                     <h2>Soul</h2>
                     <p>Creates perception</p>
+
                     <figure>
                         <img src={soul1} alt="Soul" />
                     </figure>
@@ -75,7 +90,8 @@ const TheFlow = () => {
 
                 <div className="flowcard">
                     <h2>Science</h2>
-                    <p>Created Systems</p>
+                    <p>Creates Systems</p>
+
                     <figure>
                         <img src={science1} alt="Science" />
                     </figure>
@@ -84,6 +100,7 @@ const TheFlow = () => {
                 <div className="flowcard">
                     <h2>Scale</h2>
                     <p>Creates Momentum</p>
+
                     <figure>
                         <img src={scale1} alt="Scale" />
                     </figure>
@@ -91,7 +108,7 @@ const TheFlow = () => {
 
             </div>
 
-        </div>
+        </section>
     );
 };
 

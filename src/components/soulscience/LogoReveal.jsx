@@ -64,6 +64,7 @@ const LogoReveal = () => {
             anticipatePin: 1,
             invalidateOnRefresh: true,
             markers: false,
+            //  markers:true
           },
         });
 

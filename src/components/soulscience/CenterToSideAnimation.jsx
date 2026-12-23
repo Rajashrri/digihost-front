@@ -34,12 +34,13 @@ const CenterToSideAnimation = () => {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 0",
-          end: "+=18x00",
+          end: "+=1800",
           scrub: 1.5,
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+         
         },
       });
 
