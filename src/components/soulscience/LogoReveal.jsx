@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
+
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import l1 from "./../../assets/logos/airithim.png";
 import l2 from "./../../assets/logos/Akirhs.png";
@@ -15,74 +16,111 @@ import l10 from "./../../assets/logos/neostar.png";
 import l11 from "./../../assets/logos/poojalad.png";
 import l12 from "./../../assets/logos/Rbs.png";
 import l13 from "./../../assets/logos/RDVIt.png";
-import l14 from "./../../assets/logos/ronak.png";
-import l15 from "./../../assets/logos/Soupherb.png";
 
-
-
-// import { useEffect } from "react"
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
 const LogoReveal = () => {
-  const sectionRef = useRef(null)
+  const sectionRef = useRef(null);
 
   useEffect(() => {
+    if (!sectionRef.current) return;
+
     const ctx = gsap.context(() => {
 
-      // STOP ON MOBILE
-      if (window.innerWidth <= 991) {
-        gsap.set(".centertext, .brandlogo", {
+      const centerText =
+        sectionRef.current.querySelector(".centertext1");
+
+      const logos = gsap.utils.toArray(
+        ".brandlogo",
+        sectionRef.current
+      );
+
+      // Responsive animation
+      const mm = gsap.matchMedia();
+
+      // DESKTOP ANIMATION
+      mm.add("(min-width: 992px)", () => {
+
+        gsap.set(centerText, {
+          opacity: 0,
+          scale: 0.8,
+          transformOrigin: "center center",
+        });
+
+        gsap.set(logos, {
+          opacity: 0,
+          scale: 0.6,
+          transformOrigin: "center center",
+        });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "+=250%",
+            scrub: 1,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            markers: false,
+          },
+        });
+
+        // Center text reveal
+        tl.to(centerText, {
+          opacity: 1,
+          scale: 1,
+          duration: 1.2,
+          ease: "power2.out",
+        });
+
+        // All logos reveal randomly
+        tl.to(
+          logos,
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            stagger: {
+              each: 0.15,
+              from: "random",
+            },
+            ease: "back.out(1.5)",
+          },
+          "-=0.2"
+        );
+
+        return () => {
+          tl.scrollTrigger?.kill();
+          tl.kill();
+        };
+      });
+
+      // MOBILE / TABLET
+      mm.add("(max-width: 991px)", () => {
+
+        gsap.set([centerText, ...logos], {
           clearProps: "all",
           opacity: 1,
-          scale: 1
-        })
-        return
-      }
+          scale: 1,
+          y: 0,
+        });
 
-      const centerText = sectionRef.current.querySelector(".centertext1")
-      const logos = gsap.utils.toArray(".brandlogo")
+      });
 
-      gsap.set(centerText, {
-        opacity: 0,
-        scale: 0.8
-      })
+      return () => mm.revert();
 
-      gsap.set(logos, {
-        opacity: 0,
-        scale: 0.6
-      })
+    }, sectionRef);
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "+=250%",
-          scrub: 1,
-          pin: true,
-          markers: false
-        }
-      })
+    // Refresh after layout is ready
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
 
-      tl.to(centerText, {
-        opacity: 1,
-        scale: 1,
-        duration: 1
-      })
+    return () => ctx.revert();
 
-      .to(logos, {
-        opacity: 1,
-        scale: 1,
-        duration: 0.4,
-        stagger: {
-          each: 0.15,
-          from: "random"
-        }
-      })
-
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
+  }, []);
 
   return (
     <section className="logoreveal soa">
@@ -91,7 +129,7 @@ const LogoReveal = () => {
         <div className="centertext1">
           <h2>
             Together they create brands, <br />
-People remember before they compare.
+            People remember before they compare.
           </h2>
         </div>
 
@@ -111,7 +149,7 @@ People remember before they compare.
 
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default LogoReveal
+export default LogoReveal;
