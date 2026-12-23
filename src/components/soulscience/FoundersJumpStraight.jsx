@@ -2,9 +2,9 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import ads from "../../assets/soulscience/ads.jpg"
-import campaigns from "../../assets/soulscience/campaigns.jpg"
-import social from "../../assets/soulscience/social.jpg"
+import ads from "./../../assets/soulscience/ads.jpg"
+import campaigns from "./../../assets/soulscience/campaigns.jpg"
+import social from "./../../assets/soulscience/social.jpg"
 
 gsap.registerPlugin(ScrollTrigger);
 

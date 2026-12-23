@@ -1,7 +1,7 @@
 import React from 'react'
-import built1 from '../../assets/soulscience/built1.png'
-import built2 from '../../assets/soulscience/built2.png'
-import built3 from '../../assets/soulscience/built3.png'
+import built1 from './../../assets/soulscience/built1.png'
+import built2 from './../../assets/soulscience/built2.png'
+import built3 from './../../assets/soulscience/built3.png'
 
 const SoWeBuilt = () => {
   return (

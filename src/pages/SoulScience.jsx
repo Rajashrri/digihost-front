@@ -8,9 +8,9 @@ import Struggle from '../components/soulscience/Struggle'
 import SoulClear from '../components/soulscience/SoulClear'
 import SoWeBuilt from '../components/soulscience/SoWeBuilt'
 import Soul from '../components/soulscience/Soul'
-import img1 from '../../assets/soulscience/soul.png'
-import img2 from '../../assets/soulscience/science.png'
-import img3 from '../../assets/soulscience/scale.png'
+import img1 from './../assets/soulscience/soul.png'
+import img2 from './../assets/soulscience/science.png'
+import img3 from './../assets/soulscience/scale.png'
 
 const SoulScience = () => {
     const soulData = {

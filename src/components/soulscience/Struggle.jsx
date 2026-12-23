@@ -2,9 +2,9 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import a1 from '../../assets/soulscience/1.png';
-import a2 from '../../assets/soulscience/2.png';
-import a3 from '../../assets/soulscience/3.png';
+import a1 from './../../assets/soulscience/1.png';
+import a2 from './../../assets/soulscience/2.png';
+import a3 from './../../assets/soulscience/3.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
