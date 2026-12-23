@@ -11,44 +11,54 @@ const CenterToSideAnimation = () => {
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
   const imageRef = useRef(null);
-  const centersidecontainer = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+
+      // Initial positions
+      gsap.set(contentRef.current, {
+        opacity: 0,
+        y: 40,
+        x: 0,
+      });
+
+      gsap.set(imageRef.current, {
+        opacity: 0,
+        x: 180,
+      });
+
       const tl = gsap.timeline({
+        defaults: {
+          ease: "power2.inOut",
+        },
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
           end: "+=1800",
-          scrub: 1,
+          scrub: 1.5,
           pin: true,
+          pinSpacing: true,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
       });
 
-      // Initial content fade-in at center
-      tl.fromTo(
-        contentRef.current,
-        {
-          opacity: 0,
-          y: 40,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1.5,
-          ease: "power2.out",
-        }
-      );
+      // Step 1: Center content fade in
+      tl.to(contentRef.current, {
+        opacity: 1,
+        y: 0,
+        duration: 1.5,
+        ease: "power2.out",
+      });
 
-      // Image slides in + content moves left
+      // Step 2: Image and content move together
       tl.to(
         imageRef.current,
         {
-          x: 0,
           opacity: 1,
+          x: 0,
           duration: 2,
-          ease: "power3.inOut",
+          ease: "power3.out",
         },
         "+=0.3"
       );
@@ -56,19 +66,10 @@ const CenterToSideAnimation = () => {
       tl.to(
         contentRef.current,
         {
-          x: '-50%',
+          x: "-50%",
           duration: 2,
+           textAlign: "left",
           ease: "power3.inOut",
-        },
-        "<"
-      );
-
-      // Content alignment change
-      tl.to(
-        contentRef.current,
-        {
-          textAlign: "left",
-          duration: 0.1,
         },
         "<"
       );
@@ -83,10 +84,8 @@ const CenterToSideAnimation = () => {
       className="center-side-section"
       ref={sectionRef}
     >
-      <div
-        className="center-side-container"
-        ref={centersidecontainer}
-      >
+      <div className="center-side-container">
+
         <div
           className="center-side-content"
           ref={contentRef}
@@ -111,6 +110,7 @@ const CenterToSideAnimation = () => {
             alt="Marketing transformation"
           />
         </div>
+
       </div>
     </section>
   );
