@@ -608,6 +608,9 @@ p.copyright {
 }
 
 .card1.soul {}
+.soul-design [data-gsap] {
+    will-change: transform, opacity;
+}
 
 .card1 .conten1 {
   position: absolute;
@@ -4776,6 +4779,404 @@ text-transform: uppercase;
     object-fit: cover;
 }
 
+.flowcard p{
+  color: var(--accent2, #B1EBE0);
+font-family: var(--Altone);
+font-size: 16px;
+font-style: normal;
+font-weight: 300;
+line-height: 100%; /* 16px */
+}
+.flowcard h2{
+  color: var(--accent2, #B1EBE0);
+font-family: var(--AristaPro);
+font-size: 3.56rem;
+font-style: normal;
+font-weight: 300;
+line-height: 100%; /* 57.6px */
+margin-bottom: 0;
+}
+.flowcard figure img{
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.flowcard figure{
+  margin-top: 40px;
+  margin-bottom: 0;
+  width: 250px;
+/* height: 365px; */
+}
+.flowcard{
+  border-radius: 6px;
+  background: #1E1E1E;
+  display: flex;
+width: 600px;
+height: 600px;
+padding: 40px 16px;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+/* gap: 40px; */
+margin: auto;
+}
+
+.theflow h1{
+color: var(--accent2, #B1EBE0);
+text-align: center;
+font-family: var(--AristaPro);
+font-size: 2.5rem;
+font-style: normal;
+font-weight: 300;
+line-height: 100%; /* 40px */
+text-transform: capitalize;
+margin-bottom: 52px;
+}
+.theflow{
+  padding: 113px 16px;
+}
+
+.theflow {
+    position: relative;
+    overflow: clip;
+}
+
+.theflow .container {
+    position: relative;
+}
+
+.theflow .flowcard {
+    position: sticky;
+    top: 100px;
+    transform-origin: center top;
+    will-change: transform;
+}
+
+.theflow .flowcard:nth-of-type(2) {
+    z-index: 1;
+}
+
+.theflow .flowcard:nth-of-type(3) {
+    z-index: 2;
+}
+
+.theflow .flowcard:nth-of-type(4) {
+    z-index: 3;
+}
+
+.theflow .flowcard figure img {
+    max-width: 100%;
+    display: block;
+}
+
+
+
+.whatmain{
+  padding: 40px;
+
+}
+.whatcontainer{
+  border-radius: 8px;
+background: #1E1E1E;
+}
+.maindiv1{
+  max-width: 1072px;
+  margin: auto;
+  padding: 70px 16px;
+}
+.maindiv1 h1{
+  color: var(--accent2, #B1EBE0);
+text-align: center;
+font-family: var(--AristaPro);
+font-size: 2.5rem;
+font-style: normal;
+font-weight: 300;
+line-height: 100%; /* 40px */
+text-transform: capitalize;
+ }
+ .maincont1{
+   margin-top: 80px;
+   position: relative;
+  }
+  .maincont1 .pose{
+    position: sticky;
+    top: 100px;
+  }
+  .flex1{
+    display: flex;
+    position: relative;
+    padding: 120px 0;
+  }
+  .poshgda{
+    position: relative;
+    top: 0;
+    width: 100%;
+  }
+  .flex1.left{
+    justify-content: end;
+  }
+  .flex1.right{
+    justify-content: start;
+  }
+.felcont h2{
+  color: var(--accent2, #B1EBE0);
+font-family: var(--AristaPro);
+font-size: 1.4rem;
+font-style: normal;
+font-weight: 300;
+line-height: normal;
+}
+.felcont {
+  max-width: 400px;
+}
+.felcont p{
+  color:#fff;
+font-family: var(--Altone);
+font-size: 1rem;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}
+
+
+.whatmain {
+    position: relative;
+}
+
+.maincont1 .pose {
+    position: sticky;
+    top: 100px;
+    z-index: 2;
+}
+
+.poshgda {
+    position: relative;
+    z-index: 3;
+}
+
+.flex1 {
+    will-change: transform, opacity;
+}
+.maincont1 .pose figure{
+  width: 200px;
+  margin: auto;
+}
+.maincont1 .pose figure img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-position: center;
+}
+/* ************************************************************************ */
+
+.center-side-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px;
+  background: #111;
+  overflow: hidden;
+}
+
+.center-side-container {
+  width: 100%;
+  /* height: 85vh; */
+  min-height: 600px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 3s linear;
+}
+
+/* Center Content */
+
+.center-side-content {
+  /* width: 600px; */
+  max-width: 50%;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px;
+  opacity: 0;
+}
+
+.center-side-tag {
+  display: block;
+  color: #b1ebe0;
+  font-family: var(--Altone);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.center-side-content h2 {
+  color: #b1ebe0;
+  font-family: var(--AristaPro);
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 100%;
+  margin-bottom: 25px;
+}
+
+.center-side-content p {
+  color: #fff;
+ font-family: var(--Altone);
+font-size: 16px;
+font-style: normal;
+font-weight: 300;
+line-height: normal;
+/* max-width: 474px; */
+margin: auto;
+}
+
+/* Right Image */
+
+.center-side-image {
+  position: absolute;
+  width: 50%;
+  /* max-width: 580px; */
+  right: 0%;
+  top: 50%;
+  z-index: 1;
+  opacity: 0;
+  transform: translate(150px, -50%);
+}
+
+.center-side-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+  .center-side-content {
+    width: 400px;
+  }
+
+  .center-side-content h2 {
+    font-size: 2.8rem;
+  }
+
+  .center-side-image {
+    width: 42%;
+    right: 3%;
+  }
+}
+
+@media (max-width: 768px) {
+  .center-side-section {
+    padding: 15px;
+  }
+
+  .center-side-container {
+    min-height: 600px;
+    height: 85vh;
+  }
+
+  .center-side-content {
+    width: 90%;
+  }
+
+  .center-side-content h2 {
+    font-size: 2.3rem;
+  }
+
+  .center-side-content p {
+    font-size: 0.9rem;
+  }
+
+  .center-side-image {
+    width: 65%;
+    right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .center-side-content h2 {
+    font-size: 2rem;
+  }
+
+  .center-side-image {
+    width: 75%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -5994,8 +6395,37 @@ background-size: 100%;
 
   white-space: nowrap;
 }
+.centertext1 {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  z-index: 100;
+
+  pointer-events: none;
+
+  white-space: nowrap;
+}
 
 
+.centertext1 h2 {
+    margin: 0;
+
+color: var(--accent2, #B1EBE0);
+text-align: center;
+font-family: var(--AristaPro);
+font-size: 2.5rem;
+font-style: normal;
+font-weight: 300;
+line-height: 100%; /* 20px */
+letter-spacing: -0.4px;
+
+  letter-spacing: 0.5px;
+}
 .centertext h2 {
   margin: 0;
 

@@ -11,6 +11,10 @@ import Soul from '../components/soulscience/Soul'
 import img1 from './../assets/soulscience/soul.png'
 import img2 from './../assets/soulscience/science.png'
 import img3 from './../assets/soulscience/scale.png'
+import TheFlow from '../components/soulscience/TheFlow'
+import LogoReveal from '../components/soulscience/LogoReveal'
+import WhatBeginsToChange from '../components/soulscience/WhatBeginsToChange'
+import CenterToSideAnimation from '../components/soulscience/CenterToSideAnimation'
 
 const SoulScience = () => {
     const soulData = {
@@ -128,7 +132,10 @@ const scaleData = {
    <Soul soulData={soulData} />
 <Soul soulData={scienceData} />
 <Soul soulData={scaleData} />
-
+<TheFlow/>
+<LogoReveal/>
+<WhatBeginsToChange/>
+<CenterToSideAnimation/>
     
     </>
   )
