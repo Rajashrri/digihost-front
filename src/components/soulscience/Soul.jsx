@@ -110,8 +110,8 @@ const Soul = ({ soulData }) => {
 
                         </div>
 
-                        <a href="/services" className="soul-button" data-gsap>
-                            {soulData.button || 'View all Services'}
+                        <a href="#!" className="soul-button" data-gsap>
+                           View all Services
                         </a>
 
                     </div>
