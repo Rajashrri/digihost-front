@@ -33,7 +33,7 @@ const CenterToSideAnimation = () => {
         },
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top top",
+          start: "top 0",
           end: "+=1800",
           scrub: 1.5,
           pin: true,
