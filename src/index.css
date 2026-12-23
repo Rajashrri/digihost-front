@@ -4971,7 +4971,7 @@ line-height: normal;
 
 .center-side-section {
   width: 100%;
-  min-height: 100vh;
+  /* min-height: 100vh; */
   padding: 40px;
   background: #111;
   overflow: hidden;
