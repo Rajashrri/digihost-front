@@ -4779,6 +4779,9 @@ text-transform: uppercase;
     object-fit: cover;
 }
 
+
+/* _________________________________________________________________________ */
+
 .flowcard p{
   color: var(--accent2, #B1EBE0);
 font-family: var(--Altone);
@@ -4838,7 +4841,7 @@ margin-bottom: 52px;
 
 .theflow {
    position: relative;
-  overflow: visible;
+  /* overflow: hidden; */
 }
 
 .theflow .container {
@@ -4869,6 +4872,8 @@ margin-bottom: 52px;
     display: block;
 }
 
+
+/* ************************************************************************** */
 
 
 .whatmain{
