@@ -127,7 +127,7 @@ const CenterToSideAnimation = () => {
             one short conversation.
           </p>
 
-          <a href="" ref={contentaaRef}>
+          <a href="/contact" ref={contentaaRef}>
             Book Your Soul Check
           </a>
         </div>
