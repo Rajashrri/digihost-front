@@ -4728,7 +4728,7 @@ line-height: normal;
     text-decoration: none;
  color: var(--accent2, #B1EBE0);
 font-family: var(--Altone);
-font-size: 0.875;
+font-size: 0.875rem;
 padding: 10px 16px;
 border-radius: 8px;
 border: 1px solid var(--accent2, #B1EBE0);
