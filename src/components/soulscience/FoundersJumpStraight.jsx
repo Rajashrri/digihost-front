@@ -2,9 +2,10 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import ads from "./../../assets/soulscience/ads.jpg"
-import campaigns from "./../../assets/soulscience/campaigns.jpg"
-import social from "./../../assets/soulscience/social.jpg"
+
+import ads from "./../../assets/soulscience/ads.jpg";
+import campaigns from "./../../assets/soulscience/campaigns.jpg";
+import social from "./../../assets/soulscience/social.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,58 +13,106 @@ const FoundersJumpStraight = () => {
     const sectionRef = useRef(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
 
-            const words = gsap.utils.toArray('.founder-word');
-            const images = gsap.utils.toArray('.imgcontainer-content');
-            const para = gsap.utils.toArray('.sechead p');
+        const mm = gsap.matchMedia();
 
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: 'top top',
-                    end: '+=1800',
-                    scrub: 1,
-                    pin: true
-                }
-            });
+        // DESKTOP ANIMATION
+        mm.add("(min-width: 768px)", () => {
 
-            // First paragraph
-            tl.to(para[0], {
-                opacity: 1,
-                y: 0,
-                duration: 1
-            });
+            const ctx = gsap.context(() => {
 
-            // Words and images sequence
-            words.forEach((word, index) => {
+                const words = gsap.utils.toArray('.founder-word');
+                const images = gsap.utils.toArray('.imgcontainer-content');
+                const para = gsap.utils.toArray('.sechead p');
 
-                tl.to(word, {
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: 'top top',
+                        end: '+=1800',
+                        scrub: 1,
+                        pin: true
+                    }
+                });
+
+                // First paragraph
+                tl.to(para[0], {
                     opacity: 1,
                     y: 0,
                     duration: 1
                 });
 
-                if (images[index]) {
-                    tl.to(images[index], {
+                // Words and images sequence
+                words.forEach((word, index) => {
+
+                    tl.to(word, {
                         opacity: 1,
                         y: 0,
                         duration: 1
                     });
-                }
 
-            });
+                    if (images[index]) {
+                        tl.to(images[index], {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1
+                        });
+                    }
 
-            // Last paragraph
-            tl.to(para[1], {
-                opacity: 1,
-                y: 0,
-                duration: 1
-            });
+                });
 
-        }, sectionRef);
+                // Last paragraph
+                tl.to(para[1], {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1
+                });
 
-        return () => ctx.revert();
+            }, sectionRef);
+
+            return () => ctx.revert();
+        });
+
+
+        // MOBILE ANIMATION - ONLY FADE IN
+        mm.add("(max-width: 767px)", () => {
+
+            const ctx = gsap.context(() => {
+
+                const elements = gsap.utils.toArray(
+                    '.sechead p, .founder-word, .imgcontainer-content',
+                    sectionRef.current
+                );
+
+                gsap.set(elements, {
+                    opacity: 0,
+                    y: 20
+                });
+
+                elements.forEach((element, index) => {
+
+                    gsap.to(element, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.7,
+                        ease: 'power2.out',
+                        delay: index * 0.15,
+                        scrollTrigger: {
+                            trigger: element,
+                            start: 'top 90%',
+                            toggleActions: 'play none none none'
+                        }
+                    });
+
+                });
+
+            }, sectionRef);
+
+            return () => ctx.revert();
+        });
+
+        return () => mm.revert();
+
     }, []);
 
     return (
