@@ -40,7 +40,7 @@ const CenterToSideAnimation = () => {
           pinSpacing: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-         markers:true
+        //  markers:true
         },
       });
 

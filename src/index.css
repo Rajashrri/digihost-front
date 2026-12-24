@@ -4812,7 +4812,7 @@ margin-bottom: 0;
   background: #1E1E1E;
   display: flex;
 width: 600px;
-height: 600px;
+height: 500px;
 padding: 40px 16px;
 flex-direction: column;
 justify-content: center;
@@ -4837,8 +4837,8 @@ margin-bottom: 52px;
 }
 
 .theflow {
-    position: relative;
-    overflow: clip;
+   position: relative;
+  overflow: visible;
 }
 
 .theflow .container {
