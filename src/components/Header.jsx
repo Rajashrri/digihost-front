@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import logo from "./../assets/logo.svg";
 import menu from "./../assets/svg/menu.svg";
 
@@ -70,7 +70,7 @@ const Header = () => {
       >
         <div className="container">
           <div className="menuwrap">
-            <Link to="/" className="logo">
+            <Link href="/" className="logo">
               <img src={logo} alt="" />
             </Link>
 
@@ -130,23 +130,23 @@ const Header = () => {
               <li
                 onClick={() => setOpenMenu(false)}
               >
-                <NavLink to="/">Home</NavLink>
+                <a href="/">Home</a>
               </li>
 
               <li
                 onClick={() => setOpenMenu(false)}
               >
-                <NavLink to="/about">
+                <a href="/about">
                   About
-                </NavLink>
+                </a>
               </li>
 
               <li
                 onClick={() => setOpenMenu(false)}
               >
-                <NavLink to="/portfolio">
+                <a href="/portfolio">
                   Portfolio
-                </NavLink>
+                </a>
               </li>
             </ul>
           </div>
@@ -184,25 +184,25 @@ const Header = () => {
               <li
                 onClick={() => setOpenMenu(false)}
               >
-                <NavLink to="/blog">
+                <a href="/blog">
                   Blog
-                </NavLink>
+                </a>
               </li>
 
               <li
                 onClick={() => setOpenMenu(false)}
               >
-                <NavLink to="/career">
+                <a href="/career">
                   Career
-                </NavLink>
+                </a>
               </li>
 
               <li
                 onClick={() => setOpenMenu(false)}
               >
-                <NavLink to="/contact">
+                <a href="/contact">
                   Contact
-                </NavLink>
+                </a>
               </li>
             </ul>
           </div>

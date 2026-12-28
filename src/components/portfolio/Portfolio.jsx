@@ -38,6 +38,7 @@ const galleryData = [
   { img: g8, link: "/lanova" },
   { img: g9, link: "/worldflair" },
   { img: g10, link: "/verteacal-blendz" },
+  { img: g5, link: "/dr-gaikwad" },
 ];
 
 const stack = [
@@ -119,6 +120,14 @@ const stack = [
     para: "Modern strategies with impactful results.",
     img: s10,
     link: "/verteacal-blendz",
+    tags: ["React", "Node", "Cloud"],
+  },
+  {
+    id: 11,
+    title: "Dr Gaikwad",
+    para: "Modern strategies with impactful results.",
+    img: s5,
+    link: "/dr-gaikwad",
     tags: ["React", "Node", "Cloud"],
   },
 ];
