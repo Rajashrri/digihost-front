@@ -39,7 +39,58 @@ const SoulScience = () => {
         'AND WHETHER IT FELT TRUSTWORTHY ENOUGH TO RETURN TO.',
         'SOUL CREATES THAT EMOTIONAL RECOGNITION.'
     ],
-    img: img1
+    img: img1,
+     serviceGroups : {
+   main: [
+    "Logo Design",
+    "Brand Manual",
+    "Stationery Design",
+    "Merchandising",
+    "Brand Collaterals (Flyers, Brochures, Corporate Profiles, Catalogues)",
+    "Packaging Design",
+    "Coffee Table Book",
+    "Brand Space Alignment",
+    "Brand Consulting (Session Wise & Retainer Packages)",
+    "Brand Soul Discovery Session",
+    "Photography",
+    "Videography",
+    "Visual Direction",
+    "IP Protection Consultation",
+    "IP Protection Filing"
+],
+
+   others: [
+    "Custom Coffee Table Book Design",
+    "Brand Space Alignment Strategy",
+    "Brand Soul Discovery Workshop",
+    "Professional Videography Services",
+    "Creative Photography Solutions",
+    "Expert Visual Direction",
+    "Exclusive Coffee Table Book Creation",
+    "IP Protection Filing Services",
+    "Intellectual Property Filing Assistance",
+    "Comprehensive IP Protection Filing",
+    "Brand Space Alignment Consultation",
+    "IP Protection Consultation Services",
+    "Brand Soul Discovery Session",
+    "Videography Production Services",
+    "Photography Services",
+    "Visual Direction Expertise",
+    "Custom Coffee Table Book",
+    "IP Protection Filing Support",
+    "IP Filing Services",
+    "IP Protection Filing Solutions",
+    "Brand Space Alignment Services",
+    "IP Protection Consultation",
+    "Brand Soul Discovery Session",
+    "Photography Services",
+    "Videography Services",
+    "Visual Direction Services",
+    "IP Protection Consultation",
+    "IP Protection Filing",
+    "IP Protection Filing"
+],
+}
 
 };
 
@@ -77,7 +128,53 @@ const scienceData = {
 
     button: "View all Services",
 
-   img: img2
+   img: img2,
+    serviceGroups : {
+    main: [
+        'Standard Websites',
+        'Custom Websites',
+        'Custom Web Apps (PHP/CI)',
+        'Custom Web Apps (MERN)',
+        'Mobile Apps',
+    ],
+
+    others: [
+        'Tech Consulting Services',
+        'Systems & Infrastructure Design',
+        'Static Cloud Development',
+        'Dynamic Cloud Solutions',
+        'Static & Dynamic Cloud Setup',
+        'Dynamic QR Enabled Card Services',
+        'Ecommerce Portal Development',
+        'Document Management System (DMS) Implementation',
+        'Learning Management System (LMS) Solutions',
+        'Exam Portal Creation',
+        'Investor Relations Module Setup',
+        'Attendance Portal Services',
+        'Appointment Scheduling Portal',
+        'QR Code Generation Module',
+        'Coupon Code Module Integration',
+    ],
+
+    addons: [
+        'Hosting',
+        'AWS/Cloud Hosting',
+        'AWS Management',
+        'Domain Name',
+        'Domain Name Management',
+        'DNS Management',
+        'Email Hosting',
+        'Email Support',
+        'SSL Certificate',
+        'SSL Certificate Installation',
+        'CDN',
+        'Cloudflare',
+        'Website Security',
+        'Website Maintenance',
+        'Inspection',
+        'Codebase Review',
+    ],
+}
 };
 
 const scaleData = {
@@ -114,7 +211,29 @@ const scaleData = {
 
     button: "View all Services",
 
-    img:img3
+    img:img3,
+    serviceGroups : {
+    main: [
+        'Social Media Marketing (SMM)',
+        'Internet Explorer (IE) Optimization',
+        'Onpage SEO Services',
+        'Analytics & Search Console Setup',
+        'Ad Production ',
+        "Visual Direction (Photoshoot & Video Shoot)",
+        "Mini Series",
+        "Ad Strategy & Consulting",
+        "Infrastructure Setup (Meta & Google)",
+        "Ad Management"
+    ],
+
+
+    addons: [
+        'Animated Video',
+        'IVR Solution',
+        "MSME Registration",
+        "DH Membership"
+    ],
+}
 };
 
   return (
