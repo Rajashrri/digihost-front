@@ -7407,6 +7407,7 @@ letter-spacing: -0.4px;
   display: block;
   pointer-events: none;
   -webkit-user-drag: none;
+  transition: .3s linear all;
 }
 
 .portfolio-card:hover img {
