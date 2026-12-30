@@ -29,6 +29,9 @@ import LogoPage from './pages/LogoPage'
 import SoulScience from './pages/SoulScience'
 import Exam101 from './pages/Exam101'
 import Cj from './pages/Cj'
+import Aarose from './pages/Aarose'
+import Abans from './pages/Abans'
+import AlraHeaven from './pages/AlraHeaven'
 
 
 function App() {
@@ -80,6 +83,9 @@ function App() {
             <Route path='/verteacal-blendz' element={<VerteacalBlendz />} />
             <Route path='/exam101' element={<Exam101 />} />
             <Route path='/combo-jumbo' element={<Cj />} />
+            <Route path='/aarose' element={<Aarose />} />
+            <Route path='/abans' element={<Abans />} />
+            <Route path='/alra-heaven' element={<AlraHeaven />} />
 
 
 
