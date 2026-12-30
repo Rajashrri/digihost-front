@@ -132,35 +132,55 @@
   font-weight: 900;
   font-style: italic;
 }
+/* Add this at the top of your CSS file for the fallback font */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;700;900&display=swap');
 
-/* BigBang Font */
-
-@font-face {
-  font-family: 'Arista Pro';
-  src: url('../font/arista_pro/Arista-Pro-Alternate-Bold-trial.ttf') format('truetype');
-}
-@font-face {
-  font-family: 'Arista Pro';
-  src: url('../font/arista_pro/Arista-Pro-Alternate-Fat-trial.ttf') format('truetype');
-}
-@font-face {
-  font-family: 'Arista Pro';
-  src: url('../font/arista_pro/Arista-Pro-Alternate-Light-trial.ttf') format('truetype');
-}
-@font-face {
-  font-family: 'Arista Pro';
-  src: url('../font/arista_pro/Arista-Pro-Bold-trial.ttf') format('truetype');
-}
-@font-face {
-  font-family: 'Arista Pro';
-  src: url('../font/arista_pro/Arista-Pro-Family-CC-BY-NCLicensepdf.pdf') format('truetype');
-}
-@font-face {
-  font-family: 'Arista Pro';
-  src: url('../font/arista_pro/Arista-Pro-Fat-trial.ttf') format('truetype');
-}
+/* Arista Pro */
 @font-face {
   font-family: 'Arista Pro';
   src: url('../font/arista_pro/Arista-Pro-Light-trial.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  unicode-range: U+0041-005A, U+0061-007A;
 }
 
+@font-face {
+  font-family: 'Arista Pro';
+  src: url('../font/arista_pro/Arista-Pro-Bold-trial.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  unicode-range: U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: 'Arista Pro';
+  src: url('../font/arista_pro/Arista-Pro-Fat-trial.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  unicode-range: U+0041-005A, U+0061-007A;
+}
+
+/* Arista Pro Alternate (separate family so it doesn't overwrite standard) */
+@font-face {
+  font-family: 'Arista Pro Alternate';
+  src: url('../font/arista_pro/Arista-Pro-Alternate-Light-trial.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  unicode-range: U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: 'Arista Pro Alternate';
+  src: url('../font/arista_pro/Arista-Pro-Alternate-Bold-trial.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  unicode-range: U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: 'Arista Pro Alternate';
+  src: url('../font/arista_pro/Arista-Pro-Alternate-Fat-trial.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  unicode-range: U+0041-005A, U+0061-007A;
+}

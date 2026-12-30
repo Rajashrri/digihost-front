@@ -27,6 +27,8 @@ import TermsConditions from './pages/TermsConditions'
 import loader from "./assets/loader.gif"
 import LogoPage from './pages/LogoPage'
 import SoulScience from './pages/SoulScience'
+import Exam101 from './pages/Exam101'
+import Cj from './pages/Cj'
 
 
 function App() {
@@ -76,6 +78,8 @@ function App() {
             <Route path='/ca-nair' element={<CaNair />} />
             <Route path='/worldflair' element={<WorldFlair />} />
             <Route path='/verteacal-blendz' element={<VerteacalBlendz />} />
+            <Route path='/exam101' element={<Exam101 />} />
+            <Route path='/combo-jumbo' element={<Cj />} />
 
 
 
