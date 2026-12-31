@@ -32,6 +32,9 @@ import Cj from './pages/Cj'
 import Aarose from './pages/Aarose'
 import Abans from './pages/Abans'
 import AlraHeaven from './pages/AlraHeaven'
+import Bni from './pages/Bni'
+import Harvex from './pages/Harvex'
+import Kalsaria from './pages/Kalsaria'
 
 
 function App() {
@@ -86,6 +89,9 @@ function App() {
             <Route path='/aarose' element={<Aarose />} />
             <Route path='/abans' element={<Abans />} />
             <Route path='/alra-heaven' element={<AlraHeaven />} />
+            <Route path='/bni-suits' element={<Bni />} />
+            <Route path='/harvex' element={<Harvex />} />
+            <Route path='/kalsaria' element={<Kalsaria />} />
 
 
 

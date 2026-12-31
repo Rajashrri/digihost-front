@@ -1244,7 +1244,7 @@ line-height: 2;
 
 .subloader {
   width: 100%;
-  height: 600px;
+  /* height: 600px; */
   margin-bottom: 40px;
 }
 
