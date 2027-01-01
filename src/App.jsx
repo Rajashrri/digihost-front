@@ -69,7 +69,7 @@ function App() {
             <Route path='/contact' element={<ContactPage />} />
             <Route path='/about' element={<AboutPage />} />
             <Route path='/career' element={<Career />} />
-            <Route path='/soul-science' element={<SoulScience />} />
+            <Route path='/our-philosophy' element={<SoulScience />} />
 
 
             <Route path='/portfolio' element={<PortfolioPage />} />
