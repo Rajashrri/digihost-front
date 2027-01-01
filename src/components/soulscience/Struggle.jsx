@@ -17,6 +17,7 @@ const Struggle = () => {
     const sectionRef = useRef(null);
 
     useLayoutEffect(() => {
+
         const ctx = gsap.context(() => {
 
             const headings = gsap.utils.toArray(
@@ -31,6 +32,7 @@ const Struggle = () => {
                 '.struggle-main'
             );
 
+            // Get words from both headings
             const firstWords = headings[0].querySelectorAll(
                 '.struggle-word'
             );
@@ -39,62 +41,71 @@ const Struggle = () => {
                 '.struggle-word'
             );
 
-            gsap.set(headings, { opacity: 1 });
-
-            gsap.set([...firstWords, ...secondWords], {
-                opacity: 0,
-                y: 40
-            });
-
-            gsap.set(cards, {
-                opacity: 0,
-                y: 60
-            });
-
+            // Initial states
             gsap.set(box, {
                 opacity: 0
             });
 
-            const tl = gsap.timeline({
-                scrollTrigger: pinVars(sectionRef.current, { start: 'top -10%', end: '+=2500', }),
+            gsap.set([...firstWords, ...secondWords], {
+                opacity: 0,
+                // y: 40
             });
 
+            gsap.set(cards, {
+                opacity: 0,
+                y: 40
+            });
+
+            // Scroll Timeline
+            const tl = gsap.timeline({
+                scrollTrigger: pinVars(sectionRef.current, {
+                    start: 'top -10%',
+                    end: '+=2500'
+                })
+            });
+
+            // Main box reveal
             tl.to(box, {
                 opacity: 1,
-                duration: 1
+                duration: 1,
+                ease: 'none'
             });
 
+            // First heading - word by word
             tl.to(firstWords, {
                 opacity: 1,
                 y: 0,
-                duration: 1,
-                stagger: 0.25,
-                ease: 'power2.out'
+                duration: 5,
+                stagger: 0.5,
+                ease: 'none'
             });
-
-            tl.to(firstWords, {
+              tl.to(firstWords, {
                 opacity: 0,
-                y: -40,
-                duration: 1,
-                stagger: 0.15,
-                ease: 'power2.in'
+                y: 0,
+                duration: 2,
+                stagger: 0.5,
+                ease: 'none'
             });
 
+            // Second heading - word by word
             tl.to(secondWords, {
                 opacity: 1,
                 y: 0,
-                duration: 1,
-                stagger: 0.25,
-                ease: 'power2.out'
+                duration: 5,
+                stagger: 0.5,
+                ease: 'none'
             });
 
+            // Cards one by one
             cards.forEach((card) => {
+
                 tl.to(card, {
                     opacity: 1,
                     y: 0,
-                    duration: 1,
-                    ease: 'power2.out'
+                    duration: 2,
+                    ease: 'none'
                 });
+
             });
 
         }, sectionRef);
@@ -109,16 +120,23 @@ const Struggle = () => {
 
     return (
         <div className="struggle" ref={sectionRef}>
+
             <div className="struggle-main">
 
                 <div className="struggle-main-heading">
 
                     <h2>
-                        <Words className="struggle-word" text="Most businesses don’t struggle because they lack effort." />
+                        <Words
+                            className="struggle-word"
+                            text="Most businesses don’t struggle because they lack effort."
+                        />
                     </h2>
 
                     <h2>
-                        <Words className="struggle-word" text="They struggle because" />
+                        <Words
+                            className="struggle-word"
+                            text="They struggle because"
+                        />
                     </h2>
 
                 </div>
@@ -149,6 +167,7 @@ const Struggle = () => {
                 </div>
 
             </div>
+
         </div>
     );
 };

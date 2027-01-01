@@ -36,7 +36,7 @@ const Important = () => {
             });
 
             const tl = gsap.timeline({
-                scrollTrigger: pinVars(sectionRef.current, { start: 'top 20%', end: '+=1800' }),
+                scrollTrigger: pinVars(sectionRef.current, { start: 'top 0%', end: '+=1800' }),
             });
 
             // Typing animation

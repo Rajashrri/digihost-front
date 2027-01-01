@@ -4471,6 +4471,11 @@ text-transform: capitalize;
   background-color: #1E1E1E;
   padding: 58px 16px;
   opacity: 0;
+      display: flex;
+    flex-direction: column;
+    align-items: center;
+
+  min-height: 700px;
 }
 .struggle-sub img{
   width: 100%;
@@ -4512,7 +4517,7 @@ text-align: center;
   
   max-width: 650px;
   margin: auto;
-  margin-top: 221px;
+  /* margin-top: 221px; */
 }
 
 
@@ -4570,8 +4575,8 @@ text-transform: capitalize;
 .soulclear-container img.img1{
   position: absolute;
       top: -85%;
-    left: -11%;
-    transform: translate(-50%, 0%);
+    left: -25%;
+    /* transform: translate(-50%, 0%); */
 }
 .soulclear-container img.img2{
   position: absolute;
@@ -4582,9 +4587,9 @@ text-transform: capitalize;
 .soulclear-container img.img3{
      position: absolute;
     /* top: 0; */
-    bottom: -53px;
-    transform: translate(-50%, 100%);
-    left: 60%;
+    bottom: -153%;
+    /* transform: translate(-50%, 100%); */
+    left: 40%;
 }
 
 .so-we-built{
@@ -4837,7 +4842,7 @@ text-transform: uppercase;
 
 .theflow {
     /* --w: min(520px, calc(100vw - 32px), 50vh); */
-    --w: 600px;
+    --w: 500px;
 
     position: relative;
     box-sizing: border-box;
@@ -4883,7 +4888,7 @@ text-transform: uppercase;
     width: var(--w);
     height: var(--w);
 
-    padding: calc(var(--w) * 0.08) 16px;
+    /* padding: calc(var(--w) * 0.08) 16px; */
 
     display: flex;
     flex-direction: column;
@@ -4977,7 +4982,7 @@ height: 250px;
 background: #1E1E1E;
 }
 .maindiv1{
-  max-width: 1072px;
+  max-width: 1172px;
   margin: auto;
   padding: 70px 16px;
 }

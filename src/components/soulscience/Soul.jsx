@@ -8,13 +8,15 @@ import { queueRefresh } from './scrollUtils';
 gsap.registerPlugin(ScrollTrigger);
 
 const Soul = ({ soulData }) => {
+
     const sectionRef = useRef(null);
     const popupRef = useRef(null);
 
     const [isPopupOpen, setIsPopupOpen] = useState(false);
 
-    // Text Animation + Existing Image Animation
+    // Text Animation + Image + Section Fade Animation
     useEffect(() => {
+
         if (!soulData || !sectionRef.current) return;
 
         const originalTexts = new Map();
@@ -23,6 +25,46 @@ const Soul = ({ soulData }) => {
 
             const elements = gsap.utils.toArray('[data-gsap]');
 
+            // Meaning and Why sections
+            const meaningSection = sectionRef.current.querySelector(
+                '.soul-meaning'
+            );
+
+            const whySection = sectionRef.current.querySelector(
+                '.soul-why'
+            );
+
+            // Section initial state
+            gsap.set([meaningSection, whySection], {
+                opacity: 0,
+                y: 40
+            });
+
+            // Section fade-in animation
+            gsap.to(meaningSection, {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: meaningSection,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+
+            gsap.to(whySection, {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: whySection,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+
             elements.forEach((element) => {
 
                 // Keep images and buttons on normal fade animation
@@ -30,6 +72,7 @@ const Soul = ({ soulData }) => {
                     element.tagName === 'IMG' ||
                     element.tagName === 'BUTTON'
                 ) {
+
                     gsap.fromTo(
                         element,
                         {
@@ -84,6 +127,7 @@ const Soul = ({ soulData }) => {
                             document.createTextNode(' ')
                         );
                     }
+
                 });
 
                 // Word by word reveal
@@ -106,6 +150,7 @@ const Soul = ({ soulData }) => {
                         }
                     }
                 );
+
             });
 
         }, sectionRef);
@@ -113,18 +158,21 @@ const Soul = ({ soulData }) => {
         queueRefresh();
 
         return () => {
+
             ctx.revert();
 
             // Restore original text
             originalTexts.forEach((text, element) => {
                 element.textContent = text;
             });
+
         };
 
     }, [soulData]);
 
     // Popup Animation + ESC + Body Scroll
     useEffect(() => {
+
         if (!isPopupOpen) return;
 
         const previousOverflow = document.body.style.overflow;
@@ -140,6 +188,7 @@ const Soul = ({ soulData }) => {
         window.addEventListener('keydown', handleEscape);
 
         const ctx = gsap.context(() => {
+
             gsap.fromTo(
                 popupRef.current,
                 {
@@ -155,12 +204,17 @@ const Soul = ({ soulData }) => {
                     ease: 'power3.out'
                 }
             );
+
         });
 
         return () => {
+
             document.body.style.overflow = previousOverflow;
+
             window.removeEventListener('keydown', handleEscape);
+
             ctx.revert();
+
         };
 
     }, [isPopupOpen]);
@@ -208,9 +262,13 @@ const Soul = ({ soulData }) => {
                         {/* Left Top */}
                         <div className="soul-brand">
 
-                            <h1 data-gsap>{soulData.title}</h1>
+                            <h1 data-gsap>
+                                {soulData.title}
+                            </h1>
 
-                            <p data-gsap>{soulData.subtitle}</p>
+                            <p data-gsap>
+                                {soulData.subtitle}
+                            </p>
 
                         </div>
 
@@ -221,7 +279,9 @@ const Soul = ({ soulData }) => {
                                 {meaningLabel}
                             </span>
 
-                            <h2 data-gsap>{meaningText}</h2>
+                            <h2 data-gsap>
+                                {meaningText}
+                            </h2>
 
                             <div className="soul-services">
 
@@ -298,6 +358,7 @@ const Soul = ({ soulData }) => {
 
             {/* ALL SERVICES POPUP */}
             {isPopupOpen && (
+
                 <div
                     className="soul-service-overlay"
                     onClick={() => setIsPopupOpen(false)}
@@ -319,6 +380,7 @@ const Soul = ({ soulData }) => {
                             onClick={() => setIsPopupOpen(false)}
                             aria-label="Close popup"
                         >
+
                             <svg
                                 width="28"
                                 height="28"
@@ -326,6 +388,7 @@ const Soul = ({ soulData }) => {
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"
                             >
+
                                 <rect
                                     x="18"
                                     y="5.5"
@@ -335,6 +398,7 @@ const Soul = ({ soulData }) => {
                                     transform="rotate(45 18 5.5)"
                                     fill="#B1EBE0"
                                 />
+
                                 <rect
                                     x="5.5"
                                     y="9.75732"
@@ -344,7 +408,9 @@ const Soul = ({ soulData }) => {
                                     transform="rotate(-45 5.5 9.75732)"
                                     fill="#B1EBE0"
                                 />
+
                             </svg>
+
                         </button>
 
                         {/* Dynamic Title */}
@@ -367,6 +433,7 @@ const Soul = ({ soulData }) => {
 
                         {/* Others */}
                         {serviceGroups.others && (
+
                             <div className="soul-popup-group">
 
                                 <h3>Others</h3>
@@ -382,10 +449,12 @@ const Soul = ({ soulData }) => {
                                 </div>
 
                             </div>
+
                         )}
 
                         {/* Addons */}
                         {serviceGroups.addons && (
+
                             <div className="soul-popup-group soul-popup-addons">
 
                                 <h3>Addons:</h3>
@@ -401,15 +470,18 @@ const Soul = ({ soulData }) => {
                                 </div>
 
                             </div>
+
                         )}
 
                     </div>
 
                 </div>
+
             )}
 
         </>
     );
+
 };
 
 export default Soul;

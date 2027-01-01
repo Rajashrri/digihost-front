@@ -136,7 +136,7 @@ const TheFlow = () => {
 
                     // STEP 1: Science comes up
                     tl.to(science, {
-                        y: getOffset(0.26),
+                        y: getOffset(0.23),
                         duration: 1,
                         ease: 'none'
                     }, 0.8);
@@ -157,7 +157,7 @@ const TheFlow = () => {
 
                     // STEP 2: Scale comes up
                     tl.to(scale, {
-                        y: getOffset(0.58),
+                        y: getOffset(0.55),
                         duration: 1,
                         ease: 'none'
                     }, 2);
@@ -281,3 +281,4 @@ const TheFlow = () => {
 };
 
 export default TheFlow;
+           
