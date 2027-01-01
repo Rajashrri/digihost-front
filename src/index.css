@@ -4418,7 +4418,7 @@ text-transform: capitalize;
   justify-content: center;
   gap: 10px;
   margin-top: 14px;
-  margin-bottom: 220px;
+  /* margin-bottom: 220px; */
 }
 .important-que div{
   margin-top: 58px;
@@ -4437,8 +4437,22 @@ line-height: 120%; /* 19.2px */
 }
 .important{
   padding: 50px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+.important-content{
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* background: red; */
+    justify-content: center;
 
+}
+.important-head{
+  position: absolute;
+}
 .important-head h2 {
     position: relative;
 }

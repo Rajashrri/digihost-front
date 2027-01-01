@@ -63,6 +63,21 @@ const Important = () => {
                     ease: 'back.out(2)'
                 });
             });
+                 tl.to(chars, {
+                opacity: 0,
+                duration: 0.01,
+                // stagger: 0.14,
+                ease: 'none'
+            });
+          
+                // questions.forEach((question) => {
+                tl.to(questions, {
+                    opacity: 0,
+                    scale: 1,
+                    duration: 0.5,
+                    ease: 'back.out(2)'
+                });
+            // });
               tl.to(h2e, {
                 opacity: 1,
                     // scale: 1,
