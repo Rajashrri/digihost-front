@@ -1,22 +1,24 @@
 
-import React, { useEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+
 import a1 from './../../assets/soulscience/1.png';
 import a2 from './../../assets/soulscience/2.png';
 import a3 from './../../assets/soulscience/3.png';
+
+import { pinVars, queueRefresh } from './scrollUtils';
+
+import Words from './Words';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Struggle = () => {
     const sectionRef = useRef(null);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const ctx = gsap.context(() => {
 
-            const headingcontainer = gsap.utils.toArray(
-                '.struggle-main-heading'
-            );
             const headings = gsap.utils.toArray(
                 '.struggle-main-heading h2'
             );
@@ -24,11 +26,22 @@ const Struggle = () => {
             const cards = gsap.utils.toArray(
                 '.struggle-sub > div'
             );
-            const box = gsap.utils.toArray(
-                '.struggle .struggle-main'
+
+            const box = sectionRef.current.querySelector(
+                '.struggle-main'
             );
 
-            gsap.set(headings, {
+            const firstWords = headings[0].querySelectorAll(
+                '.struggle-word'
+            );
+
+            const secondWords = headings[1].querySelectorAll(
+                '.struggle-word'
+            );
+
+            gsap.set(headings, { opacity: 1 });
+
+            gsap.set([...firstWords, ...secondWords], {
                 opacity: 0,
                 y: 40
             });
@@ -38,57 +51,43 @@ const Struggle = () => {
                 y: 60
             });
 
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: 'top -30px',
-                    end: '+=2500',
-                    scrub: 1,
-                    pin: true,
-                    pinSpacing: true,
-                    anticipatePin: 1
-                }
+            gsap.set(box, {
+                opacity: 0
             });
 
-            // First scroll - First heading
+            const tl = gsap.timeline({
+                scrollTrigger: pinVars(sectionRef.current, { start: 'top top', end: '+=2500', }),
+            });
+
             tl.to(box, {
                 opacity: 1,
                 duration: 1
             });
-            tl.to(headings[0], {
+
+            tl.to(firstWords, {
                 opacity: 1,
                 y: 0,
-                duration: 1
+                duration: 1,
+                stagger: 0.25,
+                ease: 'power2.out'
             });
 
-            // Second scroll - First heading out
-            tl.to(headings[0], {
+            tl.to(firstWords, {
                 opacity: 0,
                 y: -40,
                 duration: 1,
-               
+                stagger: 0.15,
+                ease: 'power2.in'
             });
-            tl.to(headingcontainer, {
-                marginTop: '100px',
-               
-            });
-            
 
-            // Third scroll - Second heading
-            tl.to(headings[1], {
+            tl.to(secondWords, {
                 opacity: 1,
                 y: 0,
-                duration: 1
+                duration: 1,
+                stagger: 0.25,
+                ease: 'power2.out'
             });
 
-            // Fourth scroll - Second heading out
-            // tl.to(headings[1], {
-            //     opacity: 0,
-            //     y: -40,
-            //     duration: 1
-            // });
-
-            // Cards one by one
             cards.forEach((card) => {
                 tl.to(card, {
                     opacity: 1,
@@ -100,7 +99,12 @@ const Struggle = () => {
 
         }, sectionRef);
 
-        return () => ctx.revert();
+        queueRefresh();
+
+        return () => {
+            ctx.revert();
+        };
+
     }, []);
 
     return (
@@ -109,9 +113,13 @@ const Struggle = () => {
 
                 <div className="struggle-main-heading">
 
-                    <h2>Most businesses don’t struggle because they lack effort.</h2>
+                    <h2>
+                        <Words className="struggle-word" text="Most businesses don’t struggle because they lack effort." />
+                    </h2>
 
-                    <h2>They struggle because</h2>
+                    <h2>
+                        <Words className="struggle-word" text="They struggle because" />
+                    </h2>
 
                 </div>
 

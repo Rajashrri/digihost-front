@@ -2,9 +2,14 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+
 import i1 from './../../assets/soulscience/i1.png';
 import i2 from './../../assets/soulscience/i2.png';
 import i3 from './../../assets/soulscience/i3.png';
+
+import { pinVars, queueRefresh } from './scrollUtils';
+
+import Words from './Words';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,45 +19,51 @@ const SoulClear = () => {
     useEffect(() => {
         const ctx = gsap.context(() => {
 
-            const headings = gsap.utils.toArray('.soulclear-container h2');
-            const images = gsap.utils.toArray('.soulclear-container img');
+            const headings = gsap.utils.toArray(
+                '.soulclear-container h2'
+            );
 
-            gsap.set([ ...images], {
+            const images = gsap.utils.toArray(
+                '.soulclear-container img'
+            );
+
+            const allWords = sectionRef.current.querySelectorAll(
+                '.soulclear-word'
+            );
+
+            // Initial states
+            gsap.set(allWords, {
                 opacity: 0,
-              
+                // y: 40
             });
-            gsap.set([...headings], {
-                opacity: 0,
-                y: 40
+
+            gsap.set(images, {
+                opacity: 0
             });
 
             const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: 'top top',
-                    end: '+=2000',
-                    scrub: 1,
-                    pin: true,
-                    pinSpacing: true,
-                    anticipatePin: 1
-                }
+                scrollTrigger: pinVars(sectionRef.current, { start: 'top top', end: '+=2000' }),
             });
 
             headings.forEach((heading, index) => {
 
-                // Heading fade in
-                tl.to(heading, {
+                const words = heading.querySelectorAll(
+                    '.soulclear-word'
+                );
+
+                // Heading words reveal one by one
+                tl.to(words, {
                     opacity: 1,
                     y: 0,
                     duration: 1,
+                    stagger: 0.25,
                     ease: 'power2.out'
                 });
 
-                // Corresponding image fade in
+                // Corresponding image reveal
                 if (images[index]) {
                     tl.to(images[index], {
                         opacity: 1,
-                        // y: 0,
                         duration: 1,
                         ease: 'power2.out'
                     });
@@ -62,6 +73,8 @@ const SoulClear = () => {
 
         }, sectionRef);
 
+        queueRefresh();
+
         return () => ctx.revert();
     }, []);
 
@@ -69,12 +82,16 @@ const SoulClear = () => {
         <div className="soulclear" ref={sectionRef}>
             <div className="soulclear-container">
 
-                <h2>If the soul isn’t clear,</h2>
-                <h2>the science won’t work,</h2>
-                <h2>and the scale won’t last.</h2>
+                <h2><Words className="soulclear-word" text="If the soul isn’t clear," /></h2>
+
+                <h2><Words className="soulclear-word" text="the science won’t work," /></h2>
+
+                <h2><Words className="soulclear-word" text="and the scale won’t last." /></h2>
 
                 <img src={i1} alt="Soul Clear 1" className="img1" />
+
                 <img src={i2} alt="Soul Clear 2" className="img2" />
+
                 <img src={i3} alt="Soul Clear 3" className="img3" />
 
             </div>

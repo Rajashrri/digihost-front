@@ -3,6 +3,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
+import { queueRefresh } from './scrollUtils';
+
 gsap.registerPlugin(ScrollTrigger);
 
 const Soul = ({ soulData }) => {
@@ -11,35 +13,114 @@ const Soul = ({ soulData }) => {
 
     const [isPopupOpen, setIsPopupOpen] = useState(false);
 
-    // Existing GSAP Animation
+    // Text Animation + Existing Image Animation
     useEffect(() => {
         if (!soulData || !sectionRef.current) return;
 
+        const originalTexts = new Map();
+
         const ctx = gsap.context(() => {
+
             const elements = gsap.utils.toArray('[data-gsap]');
 
-            gsap.fromTo(
-                elements,
-                {
-                    opacity: 0,
-                    y: 30,
-                },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 1.2,
-                    stagger: 0,
-                    ease: 'power2.out',
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: 'top 70%',
-                        toggleActions: 'play none none reverse',
-                    },
+            elements.forEach((element) => {
+
+                // Keep images and buttons on normal fade animation
+                if (
+                    element.tagName === 'IMG' ||
+                    element.tagName === 'BUTTON'
+                ) {
+                    gsap.fromTo(
+                        element,
+                        {
+                            opacity: 0,
+                            y: 30
+                        },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 1.2,
+                            ease: 'power2.out',
+                            scrollTrigger: {
+                                trigger: element,
+                                start: 'top 85%',
+                                toggleActions: 'play none none reverse'
+                            }
+                        }
+                    );
+
+                    return;
                 }
-            );
+
+                // Save original text
+                const originalText = element.textContent.trim();
+
+                if (!originalText) return;
+
+                originalTexts.set(element, originalText);
+
+                // Split text into individual words
+                element.innerHTML = '';
+
+                const words = originalText.split(/\s+/);
+                const wordElements = [];
+
+                words.forEach((word, index) => {
+
+                    const wrapper = document.createElement('span');
+                    wrapper.className = 'soul-word-wrapper';
+
+                    const wordSpan = document.createElement('span');
+                    wordSpan.className = 'soul-word';
+                    wordSpan.textContent = word;
+
+                    wrapper.appendChild(wordSpan);
+                    element.appendChild(wrapper);
+
+                    wordElements.push(wordSpan);
+
+                    if (index !== words.length - 1) {
+                        element.appendChild(
+                            document.createTextNode(' ')
+                        );
+                    }
+                });
+
+                // Word by word reveal
+                gsap.fromTo(
+                    wordElements,
+                    {
+                        opacity: 0,
+                        y: 25
+                    },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        stagger: 0.08,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: element,
+                            start: 'top 85%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+
         }, sectionRef);
 
-        return () => ctx.revert();
+        queueRefresh();
+
+        return () => {
+            ctx.revert();
+
+            // Restore original text
+            originalTexts.forEach((text, element) => {
+                element.textContent = text;
+            });
+        };
+
     }, [soulData]);
 
     // Popup Animation + ESC + Body Scroll
@@ -64,14 +145,14 @@ const Soul = ({ soulData }) => {
                 {
                     opacity: 0,
                     scale: 0.92,
-                    y: 30,
+                    y: 30
                 },
                 {
                     opacity: 1,
                     scale: 1,
                     y: 0,
                     duration: 0.5,
-                    ease: 'power3.out',
+                    ease: 'power3.out'
                 }
             );
         });
@@ -81,6 +162,7 @@ const Soul = ({ soulData }) => {
             window.removeEventListener('keydown', handleEscape);
             ctx.revert();
         };
+
     }, [isPopupOpen]);
 
     if (!soulData) return null;
@@ -125,8 +207,11 @@ const Soul = ({ soulData }) => {
 
                         {/* Left Top */}
                         <div className="soul-brand">
+
                             <h1 data-gsap>{soulData.title}</h1>
+
                             <p data-gsap>{soulData.subtitle}</p>
+
                         </div>
 
                         {/* Left Bottom */}
@@ -234,11 +319,32 @@ const Soul = ({ soulData }) => {
                             onClick={() => setIsPopupOpen(false)}
                             aria-label="Close popup"
                         >
-                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="18" y="5.5" width="6" height="18" rx="3" transform="rotate(45 18 5.5)" fill="#B1EBE0"/>
-<rect x="5.5" y="9.75732" width="6" height="18" rx="3" transform="rotate(-45 5.5 9.75732)" fill="#B1EBE0"/>
-</svg>
-
+                            <svg
+                                width="28"
+                                height="28"
+                                viewBox="0 0 28 28"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <rect
+                                    x="18"
+                                    y="5.5"
+                                    width="6"
+                                    height="18"
+                                    rx="3"
+                                    transform="rotate(45 18 5.5)"
+                                    fill="#B1EBE0"
+                                />
+                                <rect
+                                    x="5.5"
+                                    y="9.75732"
+                                    width="6"
+                                    height="18"
+                                    rx="3"
+                                    transform="rotate(-45 5.5 9.75732)"
+                                    fill="#B1EBE0"
+                                />
+                            </svg>
                         </button>
 
                         {/* Dynamic Title */}
@@ -259,53 +365,44 @@ const Soul = ({ soulData }) => {
 
                         </div>
 
-                                {
-                                    serviceGroups.others && (
-                                        <>
-                                          {/* Others */}
-                        <div className="soul-popup-group">
+                        {/* Others */}
+                        {serviceGroups.others && (
+                            <div className="soul-popup-group">
 
-                            <h3>Others</h3>
+                                <h3>Others</h3>
 
-                            <div className="soul-popup-pills">
+                                <div className="soul-popup-pills">
 
-                                {serviceGroups.others?.map((service, index) => (
-                                    <span key={index}>
-                                        {service}
-                                    </span>
-                                ))}
+                                    {serviceGroups.others?.map((service, index) => (
+                                        <span key={index}>
+                                            {service}
+                                        </span>
+                                    ))}
 
-                            </div>
-
-                        </div>
-                                        
-                                        </>
-                                    )
-                                }
-                      
-                                {
-                                    serviceGroups.addons && (
-                                        <>
-                                          {/* Addons */}
-                        <div className="soul-popup-group soul-popup-addons">
-
-                            <h3>Addons:</h3>
-
-                            <div className="soul-popup-pills">
-
-                                {serviceGroups.addons?.map((service, index) => (
-                                    <span key={index}>
-                                        {service}
-                                    </span>
-                                ))}
+                                </div>
 
                             </div>
+                        )}
 
-                        </div>
-</>
-                                    )
-                                }
-                      
+                        {/* Addons */}
+                        {serviceGroups.addons && (
+                            <div className="soul-popup-group soul-popup-addons">
+
+                                <h3>Addons:</h3>
+
+                                <div className="soul-popup-pills">
+
+                                    {serviceGroups.addons?.map((service, index) => (
+                                        <span key={index}>
+                                            {service}
+                                        </span>
+                                    ))}
+
+                                </div>
+
+                            </div>
+                        )}
+
                     </div>
 
                 </div>

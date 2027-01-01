@@ -1,9 +1,8 @@
-
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
-import frame1 from './../../assets/soulscience/frame1.svg';
+import { queueRefresh } from './scrollUtils';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,7 +39,26 @@ const WhatBeginsToChange = () => {
 
             });
 
+            // Both lines grow together with the scroll
+            gsap.fromTo(
+                '.linegroup .line',
+                { height: 500 },
+                {
+                    height: () => sectionRef.current.querySelector('.linegroup').offsetHeight,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.maincont1',
+                        start: 'top 70%',
+                        end: 'bottom bottom',
+                        scrub: 1,
+                        invalidateOnRefresh: true
+                    }
+                }
+            );
+
         }, sectionRef);
+
+        queueRefresh();
 
         return () => ctx.revert();
 
@@ -57,9 +75,10 @@ const WhatBeginsToChange = () => {
                     <div className="maincont1">
 
                         <div className="pose">
-                            <figure>
-                                <img src={frame1} alt="" />
-                            </figure>
+                            <div className="linegroup">
+                                <div className="line"></div>
+                                <div className="line"></div>
+                            </div>
                         </div>
 
                         <div className='poshgda'>

@@ -7,6 +7,8 @@ import ads from "./../../assets/soulscience/ads.jpg";
 import campaigns from "./../../assets/soulscience/campaigns.jpg";
 import social from "./../../assets/soulscience/social.jpg";
 
+import { queueRefresh } from './scrollUtils';
+
 gsap.registerPlugin(ScrollTrigger);
 
 const FoundersJumpStraight = () => {
@@ -25,13 +27,17 @@ const FoundersJumpStraight = () => {
                 const images = gsap.utils.toArray('.imgcontainer-content');
                 const para = gsap.utils.toArray('.sechead p');
 
+                gsap.set([...para, ...words, ...images], { opacity: 0, y: 20 });
+
                 const tl = gsap.timeline({
                     scrollTrigger: {
                         trigger: sectionRef.current,
                         start: 'top top',
                         end: '+=1800',
                         scrub: 1,
-                        pin: true
+                        pin: true,
+                        anticipatePin: 1,
+                        invalidateOnRefresh: true
                     }
                 });
 
@@ -110,6 +116,8 @@ const FoundersJumpStraight = () => {
 
             return () => ctx.revert();
         });
+
+        queueRefresh();
 
         return () => mm.revert();
 

@@ -17,6 +17,8 @@ import l11 from "./../../assets/logos/poojalad.png";
 import l12 from "./../../assets/logos/Rbs.png";
 import l13 from "./../../assets/logos/RDVIt.png";
 
+import { queueRefresh } from './scrollUtils';
+
 gsap.registerPlugin(ScrollTrigger);
 
 const LogoReveal = () => {
@@ -114,10 +116,7 @@ const LogoReveal = () => {
 
     }, sectionRef);
 
-    // Refresh after layout is ready
-    requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
+    queueRefresh();
 
     return () => ctx.revert();
 

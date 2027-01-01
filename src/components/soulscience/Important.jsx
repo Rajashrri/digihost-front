@@ -4,6 +4,8 @@ import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import que from './../../assets/soulscience/que.png';
 
+import { pinVars, queueRefresh } from './scrollUtils';
+
 gsap.registerPlugin(ScrollTrigger);
 
 // /
@@ -14,50 +16,37 @@ const Important = () => {
         const ctx = gsap.context(() => {
 
             const heading = sectionRef.current.querySelector('.important-content p');
+            const h2e = sectionRef.current.querySelector('.important-head h2');
             const questions = gsap.utils.toArray('.important-que img');
 
-            const originalText = heading.innerText;
+            const chars = heading.querySelectorAll('.typing-char');
+            const cursor = heading.querySelector('.typing-cursor');
 
-            // Prepare heading for typing
-            heading.innerHTML = '';
-
-            const textSpan = document.createElement('span');
-            textSpan.textContent = originalText;
-            heading.appendChild(textSpan);
-
-            const cursor = document.createElement('span');
-            cursor.className = 'typing-cursor';
-            cursor.textContent = '';
-            heading.appendChild(cursor);
-
-            gsap.set(textSpan, {
-                clipPath: 'inset(0 100% 0 0)'
-            });
+            gsap.set(chars, { opacity: 0 });
 
             gsap.set(questions, {
                 opacity: 0,
                 scale: 0,
                 transformOrigin: 'center'
             });
+            gsap.set(h2e, {
+                opacity: 0,
+                // scale: 0,
+                // transformOrigin: 'center'
+            });
 
             const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: 'top 30% ',
-                    end: '+=1800',
-                    scrub: 1,
-                    pin: true,
-                    pinSpacing: true,
-                    anticipatePin: 1
-                }
+                scrollTrigger: pinVars(sectionRef.current, { start: 'top 20%', end: '+=1800' }),
             });
 
             // Typing animation
-            tl.to(textSpan, {
-                clipPath: 'inset(0 0% 0 0)',
-                duration: 5,
+            tl.to(chars, {
+                opacity: 1,
+                duration: 0.01,
+                stagger: 0.14,
                 ease: 'none'
             });
+          
 
             // Cursor disappear
             tl.to(cursor, {
@@ -74,8 +63,16 @@ const Important = () => {
                     ease: 'back.out(2)'
                 });
             });
+              tl.to(h2e, {
+                opacity: 1,
+                    // scale: 1,
+                    duration: 0.5,
+                    ease: 'back.out(2)'
+            });
 
         }, sectionRef);
+
+        queueRefresh();
 
         return () => ctx.revert();
     }, []);
@@ -84,7 +81,12 @@ const Important = () => {
         <div className="important" ref={sectionRef}>
             <div className="important-content">
 
-                <p>but skip the most important question</p>
+                <p>
+                    {Array.from('but skip the most important question').map((char, i) => (
+                        <span className="typing-char" key={i}>{char}</span>
+                    ))}
+                    <span className="typing-cursor" />
+                </p>
 
                 <div className="important-que">
                     <div>
@@ -111,3 +113,4 @@ const Important = () => {
 };
 
 export default Important;
+    

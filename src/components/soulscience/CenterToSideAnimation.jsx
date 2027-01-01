@@ -5,6 +5,8 @@ import ScrollTrigger from "gsap/ScrollTrigger";
 
 import hand from "./../../assets/soulscience/hand.png";
 
+import { queueRefresh } from './scrollUtils';
+
 gsap.registerPlugin(ScrollTrigger);
 
 const CenterToSideAnimation = () => {
@@ -102,7 +104,9 @@ const CenterToSideAnimation = () => {
       );
     });
 
-    return () => mm.revert();
+    queueRefresh();
+
+        return () => mm.revert();
 
   }, []);
 
