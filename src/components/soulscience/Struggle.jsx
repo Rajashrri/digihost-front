@@ -56,7 +56,7 @@ const Struggle = () => {
             });
 
             const tl = gsap.timeline({
-                scrollTrigger: pinVars(sectionRef.current, { start: 'top top', end: '+=2500', }),
+                scrollTrigger: pinVars(sectionRef.current, { start: 'top -10%', end: '+=2500', }),
             });
 
             tl.to(box, {
