@@ -65,7 +65,7 @@ const Important = () => {
             });
                  tl.to(chars, {
                 opacity: 0,
-                duration: 0.01,
+                duration: 0.6,
                 // stagger: 0.14,
                 ease: 'none'
             });
@@ -74,7 +74,7 @@ const Important = () => {
                 tl.to(questions, {
                     opacity: 0,
                     scale: 1,
-                    duration: 0.5,
+                    duration: 6,
                     ease: 'back.out(2)'
                 });
             // });
