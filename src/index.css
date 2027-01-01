@@ -4654,6 +4654,17 @@ text-transform: capitalize;
   margin: auto;
   margin-top: 70px;
 }
+.center-heading-word-wrapper,
+.center-para-word-wrapper {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.center-heading-word,
+.center-para-word {
+  display: inline-block;
+}
 
 /* ************************************************************* */
 .soul-design {
