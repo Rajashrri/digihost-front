@@ -277,14 +277,14 @@ const stack = [
     link: "/verteacal-blendz",
     tags: ["React", "Node", "Cloud"],
   },
-  {
-    id: 11,
-    title: "Dr Gaikwad",
-    para: "Modern strategies with impactful results.",
-    img: s5,
-    link: "/dr-gaikwad",
-    tags: ["React", "Node", "Cloud"],
-  },
+  // {
+  //   id: 11,
+  //   title: "Dr Gaikwad",
+  //   para: "Modern strategies with impactful results.",
+  //   img: s5,
+  //   link: "/dr-gaikwad",
+  //   tags: ["React", "Node", "Cloud"],
+  // },
 ];
 
 const Portfolio = () => {
