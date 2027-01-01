@@ -105,93 +105,93 @@ import s10 from "../../assets/portfolio/s10.webp";
 
 const galleryData = [
   { img: g63, link: "/ca-nair" }, // slot 1
-  { img: g65, link: "/" }, // slot 2
+  { img: g65, link: "/combo-jumbo" }, // slot 2
   { img: g66, link: "/wefanss" }, // slot 3
   { img: g68, link: "/rekha-bright-still" }, // slot 4
   { img: g28, link: "/dr-gaikwad" }, // slot 5
   { img: g71, link: "/soupherb" }, // slot 6
   { img: g8, link: "/ca-nair" }, // slot 7
-  { img: g23, link: "/" }, // slot 8
-  { img: g19, link: "/" }, // slot 9
+  { img: g23, link: "/abans" }, // slot 8
+  { img: g19, link: "/harvex" }, // slot 9
   { img: g48, link: "/worldflair" }, // slot 10
-  { img: g77, link: "/" }, // slot 11
-  { img: g88, link: "/" }, // slot 12
-  { img: g27, link: "/" }, // slot 13
+  { img: g77, link: "/kalsaria" }, // slot 11
+  { img: g88, link: "/harvex" }, // slot 12
+  { img: g27, link: "/harvex" }, // slot 13
   { img: g16, link: "/wefanss" }, // slot 14
   { img: g44, link: "/ca-nair" }, // slot 15
-  { img: g43, link: "/" }, // slot 16
-  { img: g58, link: "/" }, // slot 17
+  { img: g43, link: "/combo-jumbo" }, // slot 16
+  { img: g58, link: "/exam101" }, // slot 17
   { img: g55, link: "/soupherb" }, // slot 18
-  { img: g29, link: "/" }, // slot 19
-  { img: g56, link: "/" }, // slot 20
-  { img: g15, link: "/" }, // slot 21
-  { img: g39, link: "/" }, // slot 22
-  { img: g35, link: "/" }, // slot 23
-  { img: g84, link: "/" }, // slot 24
+  { img: g29, link: "/combo-jumbo" }, // slot 19
+  { img: g56, link: "/alra-heaven" }, // slot 20
+  { img: g15, link: "/aarose" }, // slot 21
+  { img: g39, link: "/verteacal-blendz" }, // slot 22
+  { img: g35, link: "/abans" }, // slot 23
+  { img: g84, link: "/verteacal-blendz" }, // slot 24
   { img: g13, link: "/dr-gaikwad" }, // slot 25
   { img: g3, link: "/loma-dental" }, // slot 26
-  { img: g82, link: "/" }, // slot 27
-  { img: g14, link: "/" }, // slot 28
+  { img: g82, link: "/bni-suits" }, // slot 27
+  { img: g14, link: "/aarose" }, // slot 28
   { img: g57, link: "/akirhs" }, // slot 29
   { img: g37, link: "/worldflair" }, // slot 30
   { img: g49, link: "/worldflair" }, // slot 31
-  { img: g24, link: "/" }, // slot 32
-  { img: g86, link: "/" }, // slot 33
-  { img: g60, link: "/" }, // slot 34
-  { img: g21, link: "/" }, // slot 35
-  { img: g31, link: "/" }, // slot 36
+  { img: g24, link: "/kalsaria" }, // slot 32
+  { img: g86, link: "/harvex" }, // slot 33
+  { img: g60, link: "/combo-jumbo" }, // slot 34
+  { img: g21, link: "/abans" }, // slot 35
+  { img: g31, link: "/akirhs" }, // slot 36
   { img: g34, link: "/wefanss" }, // slot 37
-  { img: g33, link: "/" }, // slot 38
-  { img: g1, link: "/" }, // slot 39
-  { img: g67, link: "/" }, // slot 40
+  { img: g33, link: "/kalsaria" }, // slot 38
+  { img: g1, link: "/aarose" }, // slot 39
+  { img: g67, link: "/exam101" }, // slot 40
   { img: g69, link: "/verteacal-blendz" }, // slot 41
   { img: g70, link: "/rekha-bright-still" }, // slot 42
   { img: g22, link: "/lanova" }, // slot 43
   { img: g74, link: "/akirhs" }, // slot 44
   { img: g7, link: "/loma-dental" }, // slot 45
   { img: g20, link: "/rekha-bright-still" }, // slot 46
-  { img: g85, link: "/" }, // slot 47
+  { img: g85, link: "/alra-heaven" }, // slot 47
   { img: g38, link: "/soupherb" }, // slot 48
   { img: g53, link: "/lanova" }, // slot 49
-  { img: g81, link: "/" }, // slot 50
+  { img: g81, link: "/exam101" }, // slot 50
   { img: g54, link: "/dr-gaikwad" }, // slot 51
   { img: g61, link: "/rekha-bright-still" }, // slot 52
   { img: g18, link: "/dr-gaikwad" }, // slot 53
-  { img: g75, link: "/" }, // slot 54
-  { img: g17, link: "/" }, // slot 55
-  { img: g26, link: "/" }, // slot 56
-  { img: g42, link: "/" }, // slot 57
+  { img: g75, link: "/abans" }, // slot 54
+  { img: g17, link: "/exam101" }, // slot 55
+  { img: g26, link: "/kalsaria" }, // slot 56
+  { img: g42, link: "/wefanss" }, // slot 57
   { img: g12, link: "/soupherb" }, // slot 58
-  { img: g51, link: "/" }, // slot 59
+  { img: g51, link: "/bni-suits" }, // slot 59
   { img: g76, link: "/verteacal-blendz" }, // slot 60
   { img: g52, link: "/lanova" }, // slot 61
   { img: g78, link: "/akirhs" }, // slot 62
-  { img: g72, link: "/" }, // slot 63
+  { img: g72, link: "/bni-suits" }, // slot 63
   { img: g73, link: "/lanova" }, // slot 64
   { img: g87, link: "/loma-dental" }, // slot 65
-  { img: g5, link: "/" }, // slot 66
-  { img: g6, link: "/" }, // slot 67
+  { img: g5, link: "/aarose" }, // slot 66
+  { img: g6, link: "/alra-heaven" }, // slot 67
   { img: g30, link: "/lanova" }, // slot 68
-  { img: g41, link: "/" }, // slot 69
-  { img: g59, link: "/" }, // slot 70
-  { img: g45, link: "/" }, // slot 71
+  { img: g41, link: "/abans" }, // slot 69
+  { img: g59, link: "/combo-jumbo" }, // slot 70
+  { img: g45, link: "/kalsaria" }, // slot 71
   { img: g83, link: "/verteacal-blendz" }, // slot 72
   { img: g32, link: "/soupherb" }, // slot 73
   { img: g4, link: "/loma-dental" }, // slot 74
-  { img: g62, link: "/" }, // slot 75
-  { img: g25, link: "/" }, // slot 76
-  { img: g79, link: "/" }, // slot 77
+  { img: g62, link: "/harvex" }, // slot 75
+  { img: g25, link: "/kalsaria" }, // slot 76
+  { img: g79, link: "/bni-suits" }, // slot 77
   { img: g36, link: "/wefanss" }, // slot 78
-  { img: g64, link: "/" }, // slot 79
-  { img: g80, link: "/" }, // slot 80
+  { img: g64, link: "/loma-dental" }, // slot 79
+  { img: g80, link: "/alra-heaven" }, // slot 80
   { img: g46, link: "/lanova" }, // slot 81
   { img: g47, link: "/worldflair" }, // slot 82
-  { img: g10, link: "/" }, // slot 83
+  { img: g10, link: "/dr-gaikwad" }, // slot 83
   { img: g40, link: "/akirhs" }, // slot 84
-  { img: g2, link: "/" }, // slot 85
-  { img: g9, link: "/" }, // slot 86
-  { img: g11, link: "/" }, // slot 87
-  { img: g50, link: "/" }, // slot 88
+  { img: g2, link: "/aarose" }, // slot 85
+  { img: g9, link: "/bni-suits" }, // slot 86
+  { img: g11, link: "/ca-nair" }, // slot 87
+  { img: g50, link: "/exam101" }, // slot 88
 ];
 
 const TOTAL_CARDS = galleryData.length;
